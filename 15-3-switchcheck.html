@@ -1,0 +1,573 @@
+<!doctype html><html data-theme="light" style="color-scheme: light; overflow: auto;"><head>
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="light">
+    <base id="html-preview-content-base" href="https://muse.ai/">
+    
+  </head>
+  <body data-theme="light" style="overflow: auto;">
+    <div id="scroll-wrapper" style="display: contents;"><div id="root" style="display: contents;">
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>SwitchCheck — Don't wipe your old phone yet</title>
+<style>
+  :root{
+    --bg:#f4f6f3; --surface:#ffffff; --surface2:#eef1ec; --ink:#16211a; --muted:#5b6a5f;
+    --line:#d8ded6; --green:#1a7a3c; --green-bg:#e3f3e7; --red:#b42318; --red-bg:#fdecea;
+    --amber:#9a6a00; --amber-bg:#fdf3d7; --blue:#175cd3; --radius:14px;
+    --shadow:0 1px 3px rgba(20,40,25,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#101512; --surface:#1a211c; --surface2:#232b25; --ink:#eef3ee; --muted:#a7b5aa;
+      --line:#334036; --green:#4cc26e; --green-bg:#173524; --red:#ff8a80; --red-bg:#3d1f1c;
+      --amber:#f2c94c; --amber-bg:#3a3013; --blue:#7db4ff; --shadow:none; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:760px;margin:0 auto;padding:16px 16px 64px}
+  h1{font-size:1.65rem;line-height:1.2;margin:6px 0 4px;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin:0 0 14px;font-size:.98rem}
+  .note{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:12px 14px;font-size:.92rem;box-shadow:var(--shadow)}
+  .note strong{color:var(--ink)}
+  /* Verdict banner */
+  .verdict{position:sticky;top:10px;z-index:20;border-radius:16px;padding:16px;margin:16px 0 8px;border:2px solid;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+  .verdict.danger{background:var(--red-bg);border-color:var(--red)}
+  .verdict.safe{background:var(--green-bg);border-color:var(--green)}
+  .verdict .big{font-size:1.45rem;font-weight:800;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+  .verdict p{margin:6px 0 0;font-size:.94rem}
+  .progress{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
+  .progress > div{height:100%;background:var(--green);width:0%;transition:width .3s ease}
+  .verdict.danger .progress > div{background:var(--red)}
+  .stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.85rem;font-weight:600}
+  h2{font-size:1.15rem;margin:28px 0 4px}
+  .h2sub{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+  /* Item cards */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+  .card.missing{border-color:var(--red)}
+  .card.done{border-color:var(--green)}
+  .card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .card-title{font-weight:700;font-size:1.02rem;display:flex;gap:8px;align-items:center}
+  .badge{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px;white-space:nowrap}
+  .badge.crit{background:var(--red-bg);color:var(--red);border:1px solid var(--red)}
+  .badge.opt{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+  .badge.ok{background:var(--green-bg);color:var(--green);border:1px solid var(--green)}
+  .badge.warn{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber)}
+  .card p.why{color:var(--muted);font-size:.9rem;margin:6px 0 12px}
+  .seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .seg button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:.88rem;cursor:pointer;padding:6px 4px}
+  .seg button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+  .seg button.sel-moved[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .seg button.sel-not[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+  .counts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .counts label{font-size:.82rem;font-weight:700;color:var(--muted);display:block}
+  .counts input{width:100%;margin-top:4px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:1rem;background:var(--surface);color:var(--ink)}
+  .diff{margin-top:10px;font-size:.92rem;font-weight:700;border-radius:10px;padding:9px 12px;display:none}
+  .diff.show{display:block}
+  .diff.ok{background:var(--green-bg);color:var(--green)}
+  .diff.bad{background:var(--red-bg);color:var(--red)}
+  .rescue{margin-top:10px}
+  .rescue summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--blue);font-size:.93rem;padding:4px 0}
+  .rescue ol{margin:4px 0 4px 20px;padding:0;font-size:.92rem}
+  .rescue li{margin-bottom:6px}
+  /* Wipe gate */
+  .gate{border-radius:16px;padding:18px;border:2px solid var(--line);background:var(--surface);margin-top:8px}
+  .gate.locked{opacity:.85}
+  .gate.open{border-color:var(--green)}
+  .gate h2{margin-top:0}
+  .lockmsg{font-weight:700;color:var(--red)}
+  .gate.open .lockmsg{color:var(--green)}
+  button.btn{min-height:48px;border-radius:12px;border:none;font-weight:800;font-size:1rem;cursor:pointer;padding:12px 18px;width:100%}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .confirm-box{border:1.5px dashed var(--red);border-radius:12px;padding:14px;margin-top:12px;display:none}
+  .confirm-box.show{display:block}
+  .confirm-box label{display:flex;gap:10px;align-items:flex-start;font-size:.94rem;min-height:44px;padding:6px 0;cursor:pointer}
+  .confirm-box input[type="checkbox"]{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--red)}
+  .wiped-record{background:var(--green-bg);border:2px solid var(--green);border-radius:16px;padding:18px;margin-top:8px;text-align:center}
+  .wiped-record .big{font-size:1.3rem;font-weight:800;color:var(--green)}
+  /* generic sections */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row .btn{flex:1;min-width:150px}
+  .small{font-size:.87rem;color:var(--muted)}
+  .price{font-size:2rem;font-weight:800}
+  .price span{font-size:1rem;font-weight:600;color:var(--muted)}
+  ul.tight{margin:8px 0;padding-left:20px}
+  ul.tight li{margin-bottom:5px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:90vw;text-align:center}
+  .toast.show{opacity:1}
+  footer{margin-top:36px;color:var(--muted);font-size:.83rem;text-align:center}
+  a{color:var(--blue)}
+  .hidden{display:none !important}
+</style>
+
+
+<div class="wrap">
+
+  <h1>📱 SwitchCheck</h1>
+  <p class="sub">The pre-wipe audit for your new phone. Check everything <em>before</em> you erase the old one — because after a factory reset, what's missing is gone forever.</p>
+
+  <div class="note">
+    <strong>What this tool does — and doesn't do:</strong> SwitchCheck <strong>audits, guides and verifies</strong>. It does <strong>not</strong> move, copy or transfer your data itself. You do the transfer with your phone's own tools (or the rescue steps below); SwitchCheck makes sure nothing important was left behind before you wipe.
+  </div>
+
+  <!-- VERDICT -->
+  <div class="verdict danger" id="verdictBox" role="status" aria-live="polite">
+    <div class="big" id="verdictTitle">⛔ DO NOT WIPE YET</div>
+    <p id="verdictText">10 critical checks still incomplete. Wiping now would lose whatever hasn't moved.</p>
+    <div class="progress" aria-hidden="true"><div id="progressBar" style="width: 0%;"></div></div>
+    <div class="stats">
+      <span class="stat" id="statCritical">Critical: 0 / 10</span>
+      <span class="stat" id="statOptional">Optional: 0 / 4</span>
+      <span class="stat" id="statMissing">Items still missing: 10 critical</span>
+    </div>
+  </div>
+
+  <h2>How to run your audit</h2>
+  <p class="h2sub">For each item: mark it <strong>Moved</strong>, <strong>Not moved</strong> or <strong>N/A</strong> (doesn't apply to you). Where there's a count, type the real number from your <strong>old</strong> phone and your <strong>new</strong> phone — SwitchCheck works out the difference for you. Everything saves automatically on this device.</p>
+
+  <div id="criticalList"><div class="card" id="card-whatsapp"><div class="card-head"><div class="card-title">WhatsApp history</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="badge crit">Critical</span></div></div><p class="why">Chats, photos and voice notes inside WhatsApp don't move with a normal file copy — they need WhatsApp's own transfer.</p><div class="seg" role="group" aria-label="Status for WhatsApp history"><button type="button" class="sel-moved" data-status="moved" data-id="whatsapp" aria-pressed="false">✓ Moved</button><button type="button" class="sel-not" data-status="not-moved" data-id="whatsapp" aria-pressed="false">✗ Not moved</button><button type="button" data-status="na" data-id="whatsapp" aria-pressed="false">N/A</button></div><details class="rescue"><summary>🛟 Rescue steps — how to move this</summary><ol><li>On the OLD phone, open WhatsApp → Settings → Chats → Chat backup, and run a backup (Google Drive on Android, iCloud on iPhone).</li><li>On the NEW phone, install WhatsApp, sign in with the SAME phone number, and accept the restore prompt before skipping it — you only get asked once.</li><li>For Android→Android, WhatsApp → Settings → Chats → Transfer chats moves everything directly over Wi-Fi, no cloud needed.</li><li>Verify: open a few old chats and check the oldest messages and media are really there.</li></ol></details></div><div class="card" id="card-authenticator"><div class="card-head"><div class="card-title">Authenticator codes (2FA)</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="badge crit">Critical</span></div></div><p class="why">Losing your authenticator can lock you out of banking, email and work accounts — sometimes permanently.</p><div class="seg" role="group" aria-label="Status for Authenticator codes (2FA)"><button type="button" class="sel-moved" data-status="moved" data-id="authenticator" aria-pressed="false">✓ Moved</button><button type="button" class="sel-not" data-status="not-moved" data-id="authenticator" aria-pressed="false">✗ Not moved</button><button type="button" data-status="na" data-id="authenticator" aria-pressed="false">N/A</button></div><div class="counts"><div><label for="old-authenticator">Old phone — accounts with codes</label><input type="number" inputmode="numeric" min="0" id="old-authenticator" data-count="old" data-id="authenticator" value="" placeholder="e.g. 3214"></div><div><label for="new-authenticator">New phone — accounts with codes</label><input type="number" inputmode="numeric" min="0" id="new-authenticator" data-count="new" data-id="authenticator" value="" placeholder="e.g. 3198"></div></div><div class="diff" id="diff-authenticator"></div><details class="rescue"><summary>🛟 Rescue steps — how to move this</summary><ol><li>On the OLD phone, open your authenticator app and export/transfer accounts (Google Authenticator: menu → Transfer accounts → Export, then scan the QR codes with the new phone).</li><li>For Microsoft Authenticator, turn on cloud backup on the old phone first, then restore on the new one.</li><li>Sign in to one or two important accounts using a code from the NEW phone to prove it works.</li><li>Only then remove the codes from the old phone.</li></ol></details></div><div class="card" id="card-esim"><div class="card-head"><div class="card-title">eSIM</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="badge crit">Critical</span></div></div><p class="why">An eSIM lives only on the old phone. Wipe it and your line may need a new QR code from your carrier — sometimes in person.</p><div class="seg" role="group" aria-label="Status for eSIM"><button type="button" class="sel-moved" data-status="moved" data-id="esim" aria-pressed="false">✓ Moved</button><button type="button" class="sel-not" data-status="not-moved" data-id="esim" aria-pressed="false">✗ Not moved</button><button type="button" data-status="na" data-id="esim" aria-pressed="false">N/A</button></div><div class="counts"><div><label for="old-esim">Old phone — eSIM lines</label><input type="number" inputmode="numeric" min="0" id="old-esim" data-count="old" data-id="esim" value="" placeholder="e.g. 3214"></div><div><label for="new-esim">New phone — eSIM lines</label><input type="number" inputmode="numeric" min="0" id="new-esim" data-count="new" data-id="esim" value="" placeholder="e.g. 3198"></div></div><div class="diff" id="diff-esim"></div><details class="rescue"><summary>🛟 Rescue steps — how to move this</summary><ol><li>On the NEW phone, add the eSIM: Settings → Mobile/Cellular → Add eSIM, and transfer or scan the carrier QR code.</li><li>Make a test call and test mobile data on the new phone.</li><li>Confirm the old phone shows 'No service' or the line moved before you wipe it.</li><li>If transfer fails, contact your carrier for a replacement eSIM QR before wiping anything.</li></ol></details></div><div class="card" id="card-lockedfolder"><div class="card-head"><div class="card-title">Locked Folder photos</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="badge crit">Critical</span></div></div><p class="why">Google Photos Locked Folder (and Samsung Secure Folder) content is excluded from normal backup and transfer — it's the #1 thing people lose.</p><div class="seg" role="group" aria-label="Status for Locked Folder photos"><button type="button" class="sel-moved" data-status="moved" data-id="lockedfolder" aria-pressed="false">✓ Moved</button><button type="button" class="sel-not" data-status="not-moved" data-id="lockedfolder" aria-pressed="false">✗ Not moved</button><button type="button" data-status="na" data-id="lockedfolder" aria-pressed="false">N/A</button></div><div class="counts"><div><label for="old-lockedfolder">Old phone — locked photos &amp; videos</label><input type="number" inputmode="numeric" min="0" id="old-lockedfolder" data-count="old" data-id="lockedfolder" value="" placeholder="e.g. 3214"></div><div><label for="new-lockedfolder">New phone — locked photos &amp; videos</label><input type="number" inputmode="numeric" min="0" id="new-lockedfolder" data-count="new" data-id="lockedfolder" value="" placeholder="e.g. 3198"></div></div><div class="diff" id="diff-lockedfolder"></div><details class="rescue"><summary>🛟 Rescue steps — how to move this</summary><ol><li>On the OLD phone, open Google Photos → Library → Utilities → Locked Folder (or Samsung Secure Folder).</li><li>Move the items back to your regular library, OR turn on Locked Folder backup and confirm the upload finished.</li><li>Check the items appear in your normal library on the NEW phone.</li><li>Re-lock them on the new phone once they have arrived.</li></ol></details></div><div class="card" id="card-privatespace"><div class="card-head"><div class="card-title">Private Space apps</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="badge crit">Critical</span></div></div><p class="why">Apps and data inside Android Private Space / work profiles don't appear in the normal app list and don't transfer automatically.</p><div class="seg" role="group" aria-label="Status for Private Space apps"><button type="button" class="sel-moved" data-status="moved" data-id="privatespace" aria-pressed="false">✓ Moved</button><button type="button" class="sel-not" data-status="not-moved" data-id="privatespace" aria-pressed="false">✗ Not moved</button><button type="button" data-status="na" data-id="privatespace" aria-pressed="false">N/A</button></div><div class="counts"><div><label for="old-privatespace">Old phone — private apps</label><input type="number" inputmode="numeric" min="0" id="old-privatespace" data-count="old" data-id="privatespace" value="" placeholder="e.g. 3214"></div><div><label for="new-privatespace">New phone — private apps</label><input type="number" inputmode="numeric" min="0" id="new-privatespace" data-count="new" data-id="privatespace" value="" placeholder="e.g. 3198"></div></div><div class="diff" id="diff-privatespace"></div><details class="rescue"><summary>🛟 Rescue steps — how to move this</summary><ol><li>On the OLD phone, unlock Private Space and list every app inside it.</li><li>Install those apps on the new phone and sign in / move their data manually (notes, files, authenticator!).</li><li>Check any files stored inside Private Space storage and copy them out.</li><li>Only wipe once the private apps work on the new phone.</li></ol></details></div><div class="card" id="card-contacts"><div class="card-head"><div class="card-title">Contacts</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="badge crit">Critical</span></div></div><p class="why">Contacts saved to the phone (not your Google/Apple account) stay behind when you switch.</p><div class="seg" role="group" aria-label="Status for Contacts"><button type="button" class="sel-moved" data-status="moved" data-id="contacts" aria-pressed="false">✓ Moved</button><button type="button" class="sel-not" data-status="not-moved" data-id="contacts" aria-pressed="false">✗ Not moved</button><button type="button" data-status="na" data-id="contacts" aria-pressed="false">N/A</button></div><div class="counts"><div><label for="old-contacts">Old phone — contacts</label><input type="number" inputmode="numeric" min="0" id="old-contacts" data-count="old" data-id="contacts" value="" placeholder="e.g. 3214"></div><div><label for="new-contacts">New phone — contacts</label><input type="number" inputmode="numeric" min="0" id="new-contacts" data-count="new" data-id="contacts" value="" placeholder="e.g. 3198"></div></div><div class="diff" id="diff-contacts"></div><details class="rescue"><summary>🛟 Rescue steps — how to move this</summary><ol><li>On the OLD phone, open Contacts → Settings → Export, and save a .vcf file.</li><li>Or move phone contacts into your Google/iCloud account and let them sync.</li><li>On the NEW phone, check the contact count matches, then import the .vcf if any are missing.</li><li>Spot-check a few old contacts by name.</li></ol></details></div><div class="card" id="card-messages"><div class="card-head"><div class="card-title">Messages (SMS)</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="badge crit">Critical</span></div></div><p class="why">SMS history — including bank and delivery messages — doesn't always ride along with the default transfer.</p><div class="seg" role="group" aria-label="Status for Messages (SMS)"><button type="button" class="sel-moved" data-status="moved" data-id="messages" aria-pressed="false">✓ Moved</button><button type="button" class="sel-not" data-status="not-moved" data-id="messages" aria-pressed="false">✗ Not moved</button><button type="button" data-status="na" data-id="messages" aria-pressed="false">N/A</button></div><div class="counts"><div><label for="old-messages">Old phone — message threads</label><input type="number" inputmode="numeric" min="0" id="old-messages" data-count="old" data-id="messages" value="" placeholder="e.g. 3214"></div><div><label for="new-messages">New phone — message threads</label><input type="number" inputmode="numeric" min="0" id="new-messages" data-count="new" data-id="messages" value="" placeholder="e.g. 3198"></div></div><div class="diff" id="diff-messages"></div><details class="rescue"><summary>🛟 Rescue steps — how to move this</summary><ol><li>Use your phone maker's transfer tool (Samsung Smart Switch, Google backup restore, or iCloud) which includes SMS.</li><li>Alternatively use an SMS backup app on the old phone, back up to Drive/email, and restore on the new phone.</li><li>Compare thread counts on both phones before wiping.</li></ol></details></div><div class="card" id="card-photos"><div class="card-head"><div class="card-title">Photos &amp; videos</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="badge crit">Critical</span></div></div><p class="why">The big one. Cloud sync can be months behind, and camera folders, screenshots and WhatsApp media live in different places.</p><div class="seg" role="group" aria-label="Status for Photos &amp; videos"><button type="button" class="sel-moved" data-status="moved" data-id="photos" aria-pressed="false">✓ Moved</button><button type="button" class="sel-not" data-status="not-moved" data-id="photos" aria-pressed="false">✗ Not moved</button><button type="button" data-status="na" data-id="photos" aria-pressed="false">N/A</button></div><div class="counts"><div><label for="old-photos">Old phone — photos &amp; videos</label><input type="number" inputmode="numeric" min="0" id="old-photos" data-count="old" data-id="photos" value="" placeholder="e.g. 3214"></div><div><label for="new-photos">New phone — photos &amp; videos</label><input type="number" inputmode="numeric" min="0" id="new-photos" data-count="new" data-id="photos" value="" placeholder="e.g. 3198"></div></div><div class="diff" id="diff-photos"></div><details class="rescue"><summary>🛟 Rescue steps — how to move this</summary><ol><li>On the OLD phone, check Google Photos/iCloud shows 'Backup complete' — not still uploading.</li><li>Compare the counts: open the gallery on both phones and compare totals (this audit does the maths for you).</li><li>Don't forget DCIM, Screenshots, Downloads and WhatsApp media folders — copy them by cable if the counts don't match.</li><li>Keep the old phone until the counts match exactly.</li></ol></details></div><div class="card" id="card-accounts"><div class="card-head"><div class="card-title">Accounts &amp; passwords</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="badge crit">Critical</span></div></div><p class="why">Email, banking, social and government apps all need signing in again — and forgotten passwords surface at the worst moment.</p><div class="seg" role="group" aria-label="Status for Accounts &amp; passwords"><button type="button" class="sel-moved" data-status="moved" data-id="accounts" aria-pressed="false">✓ Moved</button><button type="button" class="sel-not" data-status="not-moved" data-id="accounts" aria-pressed="false">✗ Not moved</button><button type="button" data-status="na" data-id="accounts" aria-pressed="false">N/A</button></div><div class="counts"><div><label for="old-accounts">Old phone — signed-in accounts</label><input type="number" inputmode="numeric" min="0" id="old-accounts" data-count="old" data-id="accounts" value="" placeholder="e.g. 3214"></div><div><label for="new-accounts">New phone — signed-in accounts</label><input type="number" inputmode="numeric" min="0" id="new-accounts" data-count="new" data-id="accounts" value="" placeholder="e.g. 3198"></div></div><div class="diff" id="diff-accounts"></div><details class="rescue"><summary>🛟 Rescue steps — how to move this</summary><ol><li>List every account signed in on the old phone (Settings → Passwords / Accounts).</li><li>Export your password manager / Google Password Manager and confirm it syncs to the new phone.</li><li>Sign in to banking and government apps on the new phone — some need branch or SMS approval.</li><li>Keep the old phone handy until every account opens on the new one.</li></ol></details></div><div class="card" id="card-backup"><div class="card-head"><div class="card-title">Full device backup</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="badge crit">Critical</span></div></div><p class="why">A complete backup is your safety net if anything on this list was missed.</p><div class="seg" role="group" aria-label="Status for Full device backup"><button type="button" class="sel-moved" data-status="moved" data-id="backup" aria-pressed="false">✓ Moved</button><button type="button" class="sel-not" data-status="not-moved" data-id="backup" aria-pressed="false">✗ Not moved</button><button type="button" data-status="na" data-id="backup" aria-pressed="false">N/A</button></div><details class="rescue"><summary>🛟 Rescue steps — how to move this</summary><ol><li>On the OLD phone, run a full backup: Android → Settings → Google → Backup → Back up now; iPhone → Settings → iCloud Backup → Back Up Now.</li><li>Wait until it shows today's date and 'complete'.</li><li>Even better: copy the whole phone to a computer by cable as a second copy.</li><li>Keep this backup until you've used the new phone happily for at least a week.</li></ol></details></div></div>
+
+  <h2>Optional checks</h2>
+  <p class="h2sub">These won't block the wipe — but people regret forgetting them. Check them if they apply to you.</p>
+  <div id="optionalList"><div class="card" id="card-downloads"><div class="card-head"><div class="card-title">Downloads</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="badge opt">Optional</span></div></div><p class="why">PDFs, tickets, invoices and documents sitting in the Downloads folder rarely transfer on their own.</p><div class="seg" role="group" aria-label="Status for Downloads"><button type="button" class="sel-moved" data-status="moved" data-id="downloads" aria-pressed="false">✓ Moved</button><button type="button" class="sel-not" data-status="not-moved" data-id="downloads" aria-pressed="false">✗ Not moved</button><button type="button" data-status="na" data-id="downloads" aria-pressed="false">N/A</button></div><div class="counts"><div><label for="old-downloads">Old phone — downloaded files</label><input type="number" inputmode="numeric" min="0" id="old-downloads" data-count="old" data-id="downloads" value="" placeholder="e.g. 3214"></div><div><label for="new-downloads">New phone — downloaded files</label><input type="number" inputmode="numeric" min="0" id="new-downloads" data-count="new" data-id="downloads" value="" placeholder="e.g. 3198"></div></div><div class="diff" id="diff-downloads"></div><details class="rescue"><summary>🛟 Rescue steps — how to move this</summary><ol><li>Open the Downloads folder on the old phone and sort by size/date.</li><li>Send what matters to Drive/email, or copy the folder by cable to the new phone.</li><li>Compare the file counts on both phones.</li></ol></details></div><div class="card" id="card-ringtones"><div class="card-head"><div class="card-title">Ringtones &amp; sounds</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="badge opt">Optional</span></div></div><p class="why">Custom ringtones, notification sounds and alarm tones are small files that almost never move automatically.</p><div class="seg" role="group" aria-label="Status for Ringtones &amp; sounds"><button type="button" class="sel-moved" data-status="moved" data-id="ringtones" aria-pressed="false">✓ Moved</button><button type="button" class="sel-not" data-status="not-moved" data-id="ringtones" aria-pressed="false">✗ Not moved</button><button type="button" data-status="na" data-id="ringtones" aria-pressed="false">N/A</button></div><div class="counts"><div><label for="old-ringtones">Old phone — custom sounds</label><input type="number" inputmode="numeric" min="0" id="old-ringtones" data-count="old" data-id="ringtones" value="" placeholder="e.g. 3214"></div><div><label for="new-ringtones">New phone — custom sounds</label><input type="number" inputmode="numeric" min="0" id="new-ringtones" data-count="new" data-id="ringtones" value="" placeholder="e.g. 3198"></div></div><div class="diff" id="diff-ringtones"></div><details class="rescue"><summary>🛟 Rescue steps — how to move this</summary><ol><li>Find your custom tones (usually in Ringtones / Notifications / Alarms folders).</li><li>Copy them to the same folders on the new phone.</li><li>Re-assign the ringtone and your alarm sound on the new phone and test them.</li></ol></details></div><div class="card" id="card-games"><div class="card-head"><div class="card-title">Game progress</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="badge opt">Optional</span></div></div><p class="why">Games without cloud saves keep progress only on the old phone — years of progress can vanish.</p><div class="seg" role="group" aria-label="Status for Game progress"><button type="button" class="sel-moved" data-status="moved" data-id="games" aria-pressed="false">✓ Moved</button><button type="button" class="sel-not" data-status="not-moved" data-id="games" aria-pressed="false">✗ Not moved</button><button type="button" data-status="na" data-id="games" aria-pressed="false">N/A</button></div><div class="counts"><div><label for="old-games">Old phone — games</label><input type="number" inputmode="numeric" min="0" id="old-games" data-count="old" data-id="games" value="" placeholder="e.g. 3214"></div><div><label for="new-games">New phone — games</label><input type="number" inputmode="numeric" min="0" id="new-games" data-count="new" data-id="games" value="" placeholder="e.g. 3198"></div></div><div class="diff" id="diff-games"></div><details class="rescue"><summary>🛟 Rescue steps — how to move this</summary><ol><li>Open each game on the old phone and check if it links to Google Play Games / Apple ID / an account — link it if not.</li><li>Sign in with the same account on the new phone and confirm your level/progress is there.</li><li>For offline games, check the developer's transfer option before wiping.</li></ol></details></div><div class="card" id="card-apps"><div class="card-head"><div class="card-title">Apps</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><span class="badge opt">Optional</span></div></div><p class="why">The app list usually transfers, but sideloaded apps and their data don't — and some apps are no longer on the store.</p><div class="seg" role="group" aria-label="Status for Apps"><button type="button" class="sel-moved" data-status="moved" data-id="apps" aria-pressed="false">✓ Moved</button><button type="button" class="sel-not" data-status="not-moved" data-id="apps" aria-pressed="false">✗ Not moved</button><button type="button" data-status="na" data-id="apps" aria-pressed="false">N/A</button></div><div class="counts"><div><label for="old-apps">Old phone — apps</label><input type="number" inputmode="numeric" min="0" id="old-apps" data-count="old" data-id="apps" value="" placeholder="e.g. 3214"></div><div><label for="new-apps">New phone — apps</label><input type="number" inputmode="numeric" min="0" id="new-apps" data-count="new" data-id="apps" value="" placeholder="e.g. 3198"></div></div><div class="diff" id="diff-apps"></div><details class="rescue"><summary>🛟 Rescue steps — how to move this</summary><ol><li>Compare the app counts on both phones (Settings → Apps).</li><li>Note any app missing on the new phone — especially banking, work or sideloaded apps.</li><li>Open the important ones and check their data arrived, not just the icon.</li></ol></details></div></div>
+
+  <!-- WIPE GATE -->
+  <h2>The wipe gate</h2>
+  <div id="wipedRecord" class="wiped-record hidden">
+    <div class="big">✅ Wiped safely</div>
+    <p id="wipedDate" style="margin:6px 0 0"></p>
+    <p class="small" style="margin:4px 0 0">All 10 critical checks were complete before the wipe. Nice work — enjoy your new phone.</p>
+  </div>
+  <div class="gate locked" id="gateBox">
+    <p class="lockmsg" id="gateMsg">🔒 Locked — complete all 10 critical checks to unlock the wipe (0 / 10 done).</p>
+    <p class="small">Factory-resetting your old phone permanently erases everything on it. This gate only opens when every critical item is verified on your new phone.</p>
+    <button class="btn btn-red" id="wipeStartBtn" disabled="">I have checked everything — I want to wipe my old phone</button>
+    <div class="confirm-box" id="wipeConfirmBox">
+      <p style="margin-top:0"><strong>Last check.</strong> This is the point of no return for your old phone.</p>
+      <label><input type="checkbox" id="confirmCheck1"> I compared the counts on both phones and everything critical matches.</label>
+      <label><input type="checkbox" id="confirmCheck2"> I understand a factory reset cannot be undone and anything not transferred will be lost.</label>
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-ghost" id="wipeCancelBtn">Not yet — keep checking</button>
+        <button class="btn btn-red" id="wipeConfirmBtn" disabled="">Confirm — record safe wipe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACKUP -->
+  <h2>Backup your audit</h2>
+  <div class="panel">
+    <p class="small" style="margin-top:0">Your audit is saved in this browser (localStorage) on this device only. Export a JSON backup file to keep it safe or move it to another device, and import it back any time.</p>
+    <div class="row">
+      <button class="btn btn-ghost" id="exportBtn">⬇ Export JSON backup</button>
+      <button class="btn btn-ghost" id="importBtn">⬆ Import JSON backup</button>
+      <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+    </div>
+    <p class="small" id="importMsg" role="status"></p>
+  </div>
+
+  <!-- NEW AUDIT -->
+  <h2>Start a new audit</h2>
+  <div class="panel">
+    <p class="small" style="margin-top:0">Switching phones again? This clears the current audit — all statuses, counts and the wipe record — and starts fresh.</p>
+    <button class="btn btn-ghost" id="resetBtn">Start new audit</button>
+    <div class="confirm-box" id="resetConfirmBox" style="border-color:var(--amber)">
+      <p style="margin-top:0"><strong>Are you sure?</strong> The current audit will be erased. Export a JSON backup first if you want to keep it.</p>
+      <div class="row">
+        <button class="btn btn-ghost" id="resetCancelBtn">Keep my audit</button>
+        <button class="btn btn-red" id="resetConfirmBtn">Yes — erase and start new</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT / PRICE -->
+  <h2>About &amp; price</h2>
+  <div class="panel">
+    <div class="price">EGP 215 <span>one-time payment</span></div>
+    <p class="small" style="background:#e8f5e9;border:1px solid #a5d6a7;border-radius:8px;padding:10px 12px;margin:10px 0"><strong>7-day free trial:</strong> use the full audit free for a week. If it saves your phone switch, email us to pay <strong>EGP 215</strong>. No card, no sign-up — the trial runs on the honor system.</p>
+    <ul class="tight">
+      <li><strong>No subscription.</strong> No monthly fees, ever. Pay once, use it for every phone switch.</li>
+      <li>14 checks — 10 critical, 4 optional — with real counts from both phones.</li>
+      <li>Automatic verdict: <strong>DO NOT WIPE YET</strong> or <strong>SAFE TO WIPE</strong>.</li>
+      <li>Step-by-step rescue guides for anything that's missing.</li>
+      <li>Your audit never leaves your device — it lives in your browser, with JSON export/import for backup.</li>
+    </ul>
+    <p class="small">Questions or want the full version? Email us:</p>
+    <button class="btn btn-green" id="whatsBtn">✉️ Email us</button>
+  </div>
+
+  <footer>SwitchCheck audits, guides and verifies — it does not move your data. Always keep a backup of your old phone until you're sure the new one has everything.</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CONFIG — edit these values before publishing.
+   WHATSAPP_NUMBER: seller contact in international format,
+   digits only (placeholder below — replace with the real number).
+   ============================================================ */
+var CONFIG = {
+  CONTACT_EMAIL: "dregypt2023@gmail.com"
+};
+var STORAGE_KEY = "switchcheck-static-v1";
+
+/* ---------- The 14 audit items ---------- */
+var ITEMS = [
+  { id:"whatsapp", name:"WhatsApp history", critical:true, countable:false,
+    why:"Chats, photos and voice notes inside WhatsApp don't move with a normal file copy — they need WhatsApp's own transfer.",
+    rescue:["On the OLD phone, open WhatsApp → Settings → Chats → Chat backup, and run a backup (Google Drive on Android, iCloud on iPhone).","On the NEW phone, install WhatsApp, sign in with the SAME phone number, and accept the restore prompt before skipping it — you only get asked once.","For Android→Android, WhatsApp → Settings → Chats → Transfer chats moves everything directly over Wi-Fi, no cloud needed.","Verify: open a few old chats and check the oldest messages and media are really there."] },
+  { id:"authenticator", name:"Authenticator codes (2FA)", critical:true, countable:true, countLabel:"accounts with codes",
+    why:"Losing your authenticator can lock you out of banking, email and work accounts — sometimes permanently.",
+    rescue:["On the OLD phone, open your authenticator app and export/transfer accounts (Google Authenticator: menu → Transfer accounts → Export, then scan the QR codes with the new phone).","For Microsoft Authenticator, turn on cloud backup on the old phone first, then restore on the new one.","Sign in to one or two important accounts using a code from the NEW phone to prove it works.","Only then remove the codes from the old phone."] },
+  { id:"esim", name:"eSIM", critical:true, countable:true, countLabel:"eSIM lines",
+    why:"An eSIM lives only on the old phone. Wipe it and your line may need a new QR code from your carrier — sometimes in person.",
+    rescue:["On the NEW phone, add the eSIM: Settings → Mobile/Cellular → Add eSIM, and transfer or scan the carrier QR code.","Make a test call and test mobile data on the new phone.","Confirm the old phone shows 'No service' or the line moved before you wipe it.","If transfer fails, contact your carrier for a replacement eSIM QR before wiping anything."] },
+  { id:"lockedfolder", name:"Locked Folder photos", critical:true, countable:true, countLabel:"locked photos & videos",
+    why:"Google Photos Locked Folder (and Samsung Secure Folder) content is excluded from normal backup and transfer — it's the #1 thing people lose.",
+    rescue:["On the OLD phone, open Google Photos → Library → Utilities → Locked Folder (or Samsung Secure Folder).","Move the items back to your regular library, OR turn on Locked Folder backup and confirm the upload finished.","Check the items appear in your normal library on the NEW phone.","Re-lock them on the new phone once they have arrived."] },
+  { id:"privatespace", name:"Private Space apps", critical:true, countable:true, countLabel:"private apps",
+    why:"Apps and data inside Android Private Space / work profiles don't appear in the normal app list and don't transfer automatically.",
+    rescue:["On the OLD phone, unlock Private Space and list every app inside it.","Install those apps on the new phone and sign in / move their data manually (notes, files, authenticator!).","Check any files stored inside Private Space storage and copy them out.","Only wipe once the private apps work on the new phone."] },
+  { id:"contacts", name:"Contacts", critical:true, countable:true, countLabel:"contacts",
+    why:"Contacts saved to the phone (not your Google/Apple account) stay behind when you switch.",
+    rescue:["On the OLD phone, open Contacts → Settings → Export, and save a .vcf file.","Or move phone contacts into your Google/iCloud account and let them sync.","On the NEW phone, check the contact count matches, then import the .vcf if any are missing.","Spot-check a few old contacts by name."] },
+  { id:"messages", name:"Messages (SMS)", critical:true, countable:true, countLabel:"message threads",
+    why:"SMS history — including bank and delivery messages — doesn't always ride along with the default transfer.",
+    rescue:["Use your phone maker's transfer tool (Samsung Smart Switch, Google backup restore, or iCloud) which includes SMS.","Alternatively use an SMS backup app on the old phone, back up to Drive/email, and restore on the new phone.","Compare thread counts on both phones before wiping."] },
+  { id:"photos", name:"Photos & videos", critical:true, countable:true, countLabel:"photos & videos",
+    why:"The big one. Cloud sync can be months behind, and camera folders, screenshots and WhatsApp media live in different places.",
+    rescue:["On the OLD phone, check Google Photos/iCloud shows 'Backup complete' — not still uploading.","Compare the counts: open the gallery on both phones and compare totals (this audit does the maths for you).","Don't forget DCIM, Screenshots, Downloads and WhatsApp media folders — copy them by cable if the counts don't match.","Keep the old phone until the counts match exactly."] },
+  { id:"accounts", name:"Accounts & passwords", critical:true, countable:true, countLabel:"signed-in accounts",
+    why:"Email, banking, social and government apps all need signing in again — and forgotten passwords surface at the worst moment.",
+    rescue:["List every account signed in on the old phone (Settings → Passwords / Accounts).","Export your password manager / Google Password Manager and confirm it syncs to the new phone.","Sign in to banking and government apps on the new phone — some need branch or SMS approval.","Keep the old phone handy until every account opens on the new one."] },
+  { id:"backup", name:"Full device backup", critical:true, countable:false,
+    why:"A complete backup is your safety net if anything on this list was missed.",
+    rescue:["On the OLD phone, run a full backup: Android → Settings → Google → Backup → Back up now; iPhone → Settings → iCloud Backup → Back Up Now.","Wait until it shows today's date and 'complete'.","Even better: copy the whole phone to a computer by cable as a second copy.","Keep this backup until you've used the new phone happily for at least a week."] },
+  { id:"downloads", name:"Downloads", critical:false, countable:true, countLabel:"downloaded files",
+    why:"PDFs, tickets, invoices and documents sitting in the Downloads folder rarely transfer on their own.",
+    rescue:["Open the Downloads folder on the old phone and sort by size/date.","Send what matters to Drive/email, or copy the folder by cable to the new phone.","Compare the file counts on both phones."] },
+  { id:"ringtones", name:"Ringtones & sounds", critical:false, countable:true, countLabel:"custom sounds",
+    why:"Custom ringtones, notification sounds and alarm tones are small files that almost never move automatically.",
+    rescue:["Find your custom tones (usually in Ringtones / Notifications / Alarms folders).","Copy them to the same folders on the new phone.","Re-assign the ringtone and your alarm sound on the new phone and test them."] },
+  { id:"games", name:"Game progress", critical:false, countable:true, countLabel:"games",
+    why:"Games without cloud saves keep progress only on the old phone — years of progress can vanish.",
+    rescue:["Open each game on the old phone and check if it links to Google Play Games / Apple ID / an account — link it if not.","Sign in with the same account on the new phone and confirm your level/progress is there.","For offline games, check the developer's transfer option before wiping."] },
+  { id:"apps", name:"Apps", critical:false, countable:true, countLabel:"apps",
+    why:"The app list usually transfers, but sideloaded apps and their data don't — and some apps are no longer on the store.",
+    rescue:["Compare the app counts on both phones (Settings → Apps).","Note any app missing on the new phone — especially banking, work or sideloaded apps.","Open the important ones and check their data arrived, not just the icon."] }
+];
+
+/* ---------- State ---------- */
+function blankState(){
+  var s = { version:1, items:{}, wiped:null };
+  ITEMS.forEach(function(it){ s.items[it.id] = { status:"pending", oldCount:"", newCount:"" }; });
+  return s;
+}
+var state = blankState();
+function load(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){ var parsed = JSON.parse(raw); if(parsed && parsed.items){ state = parsed; } }
+  }catch(e){ /* corrupted storage — start fresh */ }
+}
+function save(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+/* ---------- Logic ---------- */
+function itemState(it){
+  var d = state.items[it.id] || { status:"pending", oldCount:"", newCount:"" };
+  var hasOld = d.oldCount !== "" && d.oldCount !== null && !isNaN(parseInt(d.oldCount,10));
+  var hasNew = d.newCount !== "" && d.newCount !== null && !isNaN(parseInt(d.newCount,10));
+  var oldN = hasOld ? parseInt(d.oldCount,10) : null;
+  var newN = hasNew ? parseInt(d.newCount,10) : null;
+  var countsShort = (hasOld && hasNew && newN < oldN);
+  var complete = false;
+  if(d.status === "na"){ complete = true; }
+  else if(d.status === "moved" && !countsShort){ complete = true; }
+  return { data:d, oldN:oldN, newN:newN, hasOld:hasOld, hasNew:hasNew, countsShort:countsShort, complete:complete };
+}
+function summary(){
+  var critTotal=0, critDone=0, optTotal=0, optDone=0, missingUnits=0;
+  ITEMS.forEach(function(it){
+    var s = itemState(it);
+    if(it.critical){ critTotal++; if(s.complete) critDone++; } else { optTotal++; if(s.complete) optDone++; }
+    if(s.countsShort) missingUnits += (s.oldN - s.newN);
+  });
+  return { critTotal:critTotal, critDone:critDone, optTotal:optTotal, optDone:optDone,
+           missingUnits:missingUnits, safe: critDone === critTotal };
+}
+
+/* ---------- Rendering ---------- */
+function el(html){ var t=document.createElement("template"); t.innerHTML=html.trim(); return t.content.firstChild; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+function renderItem(it){
+  var s = itemState(it);
+  var cardCls = s.complete ? "card done" : ((s.data.status==="not-moved" || s.countsShort) ? "card missing" : "card");
+  var badge = it.critical ? '<span class="badge crit">Critical</span>' : '<span class="badge opt">Optional</span>';
+  var statusBadge = "";
+  if(s.complete) statusBadge = '<span class="badge ok">✓ Complete</span>';
+  else if(s.data.status==="not-moved") statusBadge = '<span class="badge crit">Not moved</span>';
+  else if(s.countsShort) statusBadge = '<span class="badge warn">Counts short</span>';
+
+  var countsHtml = "";
+  if(it.countable){
+    countsHtml =
+      '<div class="counts">' +
+        '<div><label for="old-'+it.id+'">Old phone — '+esc(it.countLabel)+'</label>' +
+        '<input type="number" inputmode="numeric" min="0" id="old-'+it.id+'" data-count="old" data-id="'+it.id+'" value="'+esc(s.data.oldCount)+'" placeholder="e.g. 3214" /></div>' +
+        '<div><label for="new-'+it.id+'">New phone — '+esc(it.countLabel)+'</label>' +
+        '<input type="number" inputmode="numeric" min="0" id="new-'+it.id+'" data-count="new" data-id="'+it.id+'" value="'+esc(s.data.newCount)+'" placeholder="e.g. 3198" /></div>' +
+      '</div>' +
+      '<div class="diff" id="diff-'+it.id+'"></div>';
+  }
+  var rescueLis = it.rescue.map(function(step){ return "<li>"+esc(step)+"</li>"; }).join("");
+  var showRescue = !s.complete && s.data.status !== "pending";
+
+  var card = el(
+    '<div class="'+cardCls+'" id="card-'+it.id+'">' +
+      '<div class="card-head"><div class="card-title">'+esc(it.name)+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">'+badge+statusBadge+'</div></div>' +
+      '<p class="why">'+esc(it.why)+'</p>' +
+      '<div class="seg" role="group" aria-label="Status for '+esc(it.name)+'">' +
+        '<button type="button" class="sel-moved" data-status="moved" data-id="'+it.id+'" aria-pressed="'+(s.data.status==="moved")+'">✓ Moved</button>' +
+        '<button type="button" class="sel-not" data-status="not-moved" data-id="'+it.id+'" aria-pressed="'+(s.data.status==="not-moved")+'">✗ Not moved</button>' +
+        '<button type="button" data-status="na" data-id="'+it.id+'" aria-pressed="'+(s.data.status==="na")+'">N/A</button>' +
+      '</div>' +
+      countsHtml +
+      '<details class="rescue" '+(showRescue ? "open" : "")+'><summary>🛟 Rescue steps — how to move this</summary><ol>'+rescueLis+'</ol></details>' +
+    '</div>'
+  );
+  return card;
+}
+
+function renderDiff(it){
+  var s = itemState(it);
+  var box = document.getElementById("diff-"+it.id);
+  if(!box) return;
+  if(s.hasOld && s.hasNew){
+    box.classList.add("show");
+    if(s.newN >= s.oldN){ box.className = "diff show ok"; box.textContent = "✓ " + s.newN + " of " + s.oldN + " — all arrived."; }
+    else { box.className = "diff show bad"; box.textContent = "⚠ " + s.newN + " of " + s.oldN + " — " + (s.oldN - s.newN) + " missing. Don't wipe until this matches."; }
+  } else if(s.hasOld || s.hasNew){
+    box.className = "diff show bad"; box.textContent = "Enter the count from BOTH phones to verify nothing is missing.";
+  } else {
+    box.className = "diff"; box.textContent = "";
+  }
+}
+
+function render(){
+  var critBox = document.getElementById("criticalList");
+  var optBox = document.getElementById("optionalList");
+  critBox.innerHTML = ""; optBox.innerHTML = "";
+  ITEMS.forEach(function(it){
+    var card = renderItem(it);
+    (it.critical ? critBox : optBox).appendChild(card);
+    if(it.countable) renderDiff(it);
+  });
+
+  var sum = summary();
+  var vBox = document.getElementById("verdictBox");
+  var vTitle = document.getElementById("verdictTitle");
+  var vText = document.getElementById("verdictText");
+  document.getElementById("progressBar").style.width = Math.round((sum.critDone/sum.critTotal)*100) + "%";
+  document.getElementById("statCritical").textContent = "Critical: " + sum.critDone + " / " + sum.critTotal;
+  document.getElementById("statOptional").textContent = "Optional: " + sum.optDone + " / " + sum.optTotal;
+  document.getElementById("statMissing").textContent = sum.missingUnits > 0 ? ("Missing by count: " + sum.missingUnits) : "Items still missing: " + (sum.critTotal - sum.critDone) + " critical";
+
+  if(state.wiped){
+    vBox.className = "verdict safe";
+    vTitle.textContent = "✅ WIPED SAFELY";
+    vText.textContent = "This audit ended with a safe wipe on " + state.wiped.date + ". Start a new audit below for your next phone switch.";
+  } else if(sum.safe){
+    vBox.className = "verdict safe";
+    vTitle.textContent = "✅ SAFE TO WIPE";
+    vText.textContent = "All 10 critical checks are complete. The wipe gate below is unlocked — follow its confirmation steps when you're ready.";
+  } else {
+    vBox.className = "verdict danger";
+    vTitle.textContent = "⛔ DO NOT WIPE YET";
+    var left = sum.critTotal - sum.critDone;
+    vText.textContent = left + " critical check" + (left===1?"":"s") + " still incomplete" + (sum.missingUnits>0 ? ", and counts show " + sum.missingUnits + " item(s) missing" : "") + ". Wiping now would lose whatever hasn't moved.";
+  }
+
+  /* Gate */
+  var gate = document.getElementById("gateBox");
+  var gateMsg = document.getElementById("gateMsg");
+  var wipeBtn = document.getElementById("wipeStartBtn");
+  var wipedBox = document.getElementById("wipedRecord");
+  if(state.wiped){
+    wipedBox.classList.remove("hidden");
+    document.getElementById("wipedDate").textContent = "Old phone wiped safely on " + state.wiped.date + ".";
+    gate.classList.add("hidden");
+  } else {
+    wipedBox.classList.add("hidden");
+    gate.classList.remove("hidden");
+    if(sum.safe){
+      gate.className = "gate open";
+      gateMsg.textContent = "🔓 Unlocked — all 10 critical checks are complete.";
+      wipeBtn.disabled = false;
+    } else {
+      gate.className = "gate locked";
+      gateMsg.textContent = "🔒 Locked — complete all 10 critical checks to unlock the wipe (" + sum.critDone + " / 10 done).";
+      wipeBtn.disabled = true;
+      document.getElementById("wipeConfirmBox").classList.remove("show");
+    }
+  }
+}
+
+/* ---------- Toast ---------- */
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+/* ---------- Events (delegated, survives re-render) ---------- */
+document.addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-status]");
+  if(btn){
+    var id = btn.getAttribute("data-id");
+    state.items[id].status = btn.getAttribute("data-status");
+    save(); render();
+    return;
+  }
+});
+document.addEventListener("input", function(e){
+  var inp = e.target.closest("input[data-count]");
+  if(!inp) return;
+  var id = inp.getAttribute("data-id");
+  if(inp.getAttribute("data-count") === "old") state.items[id].oldCount = inp.value;
+  else state.items[id].newCount = inp.value;
+  save();
+  /* update only the diff + verdict without full re-render, so the input keeps focus */
+  var it = ITEMS.filter(function(x){ return x.id===id; })[0];
+  renderDiff(it);
+  var sum = summary();
+  var vBox = document.getElementById("verdictBox");
+  document.getElementById("progressBar").style.width = Math.round((sum.critDone/sum.critTotal)*100) + "%";
+  document.getElementById("statCritical").textContent = "Critical: " + sum.critDone + " / " + sum.critTotal;
+  document.getElementById("statMissing").textContent = sum.missingUnits > 0 ? ("Missing by count: " + sum.missingUnits) : "Items still missing: " + (sum.critTotal - sum.critDone) + " critical";
+  if(!state.wiped){
+    if(sum.safe){ vBox.className="verdict safe"; document.getElementById("verdictTitle").textContent="✅ SAFE TO WIPE"; }
+    else { vBox.className="verdict danger"; document.getElementById("verdictTitle").textContent="⛔ DO NOT WIPE YET"; }
+  }
+  /* if counts now break completeness, refresh cards/gate */
+  var s = itemState(it);
+  if((it.critical && s.countsShort) || (it.critical && s.complete)) { render(); var el2 = document.getElementById((inp.getAttribute("data-count")==="old"?"old-":"new-")+id); if(el2){ el2.focus(); el2.setSelectionRange(el2.value.length, el2.value.length); } }
+});
+
+/* Wipe gate */
+document.getElementById("wipeStartBtn").addEventListener("click", function(){
+  document.getElementById("wipeConfirmBox").classList.add("show");
+  document.getElementById("wipeConfirmBox").scrollIntoView({ behavior:"smooth", block:"center" });
+});
+document.getElementById("wipeCancelBtn").addEventListener("click", function(){
+  document.getElementById("wipeConfirmBox").classList.remove("show");
+  document.getElementById("confirmCheck1").checked = false;
+  document.getElementById("confirmCheck2").checked = false;
+  document.getElementById("wipeConfirmBtn").disabled = true;
+});
+function syncWipeConfirm(){
+  var ok = document.getElementById("confirmCheck1").checked && document.getElementById("confirmCheck2").checked;
+  document.getElementById("wipeConfirmBtn").disabled = !ok;
+}
+document.getElementById("confirmCheck1").addEventListener("change", syncWipeConfirm);
+document.getElementById("confirmCheck2").addEventListener("change", syncWipeConfirm);
+document.getElementById("wipeConfirmBtn").addEventListener("click", function(){
+  var today = new Date();
+  var dateStr = today.toLocaleDateString("en-GB", { day:"numeric", month:"long", year:"numeric" });
+  state.wiped = { date: dateStr, iso: today.toISOString().slice(0,10) };
+  save(); render();
+  toast("Recorded: wiped safely on " + dateStr);
+  window.scrollTo({ top:0, behavior:"smooth" });
+});
+
+/* Export / Import */
+document.getElementById("exportBtn").addEventListener("click", function(){
+  var payload = { app:"SwitchCheck", exportedAt:new Date().toISOString(), state:state };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "switchcheck-backup-" + new Date().toISOString().slice(0,10) + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast("Backup downloaded.");
+});
+document.getElementById("importBtn").addEventListener("click", function(){
+  document.getElementById("importFile").click();
+});
+document.getElementById("importFile").addEventListener("change", function(e){
+  var file = e.target.files[0];
+  var msg = document.getElementById("importMsg");
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var parsed = JSON.parse(reader.result);
+      var incoming = parsed.state ? parsed.state : parsed;
+      if(!incoming || !incoming.items) throw new Error("bad file");
+      var fresh = blankState();
+      ITEMS.forEach(function(it){
+        if(incoming.items[it.id]){
+          fresh.items[it.id] = {
+            status: ["moved","not-moved","na","pending"].indexOf(incoming.items[it.id].status) >= 0 ? incoming.items[it.id].status : "pending",
+            oldCount: incoming.items[it.id].oldCount != null ? String(incoming.items[it.id].oldCount) : "",
+            newCount: incoming.items[it.id].newCount != null ? String(incoming.items[it.id].newCount) : ""
+          };
+        }
+      });
+      fresh.wiped = incoming.wiped || null;
+      state = fresh; save(); render();
+      msg.textContent = "✅ Backup imported — your audit has been restored.";
+      toast("Backup imported.");
+    }catch(err){
+      msg.textContent = "⚠ That file isn't a valid SwitchCheck backup. Nothing was changed.";
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+});
+
+/* Reset — two-step */
+document.getElementById("resetBtn").addEventListener("click", function(){
+  document.getElementById("resetConfirmBox").classList.add("show");
+});
+document.getElementById("resetCancelBtn").addEventListener("click", function(){
+  document.getElementById("resetConfirmBox").classList.remove("show");
+});
+document.getElementById("resetConfirmBtn").addEventListener("click", function(){
+  state = blankState();
+  save();
+  document.getElementById("resetConfirmBox").classList.remove("show");
+  render();
+  toast("New audit started — all checks cleared.");
+  window.scrollTo({ top:0, behavior:"smooth" });
+});
+
+/* WhatsApp */
+document.getElementById("whatsBtn").addEventListener("click", function(){
+  var text = encodeURIComponent("Hi! I have a question about SwitchCheck (EGP 215 one-time).");
+  window.location.href = "mailto:"+CONFIG.CONTACT_EMAIL+"?subject="+encodeURIComponent("SwitchCheck")+"&body="+text;
+});
+
+/* ---------- Init ---------- */
+load();
+render();
+</script>
+
+
+</div></div>
+    
+  
+
+</body></html>
