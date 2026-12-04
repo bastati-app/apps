@@ -1,0 +1,1104 @@
+<!doctype html><html data-theme="light" style="color-scheme: light; overflow: auto;"><head>
+    <meta charset="utf-8">
+    <meta name="color-scheme" content="light">
+    <base id="html-preview-content-base" href="https://muse.ai/">
+    
+  </head>
+  <body data-theme="light" style="overflow: auto;">
+    <div id="scroll-wrapper" style="display: contents;"><div id="root" style="display: contents;">
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>دفتر ديون المحلات — النسخة التجارية</title>
+<link rel="preconnect">
+<link rel="preconnect" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=block" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f2f5f1; --surface:#ffffff; --surface2:#e9efe9; --ink:#1c2a21; --ink2:#54655a;
+    --line:#d5ded4; --brand:#17603c; --brand-ink:#ffffff; --brand-soft:#e2efe5;
+    --amber:#9a6a06; --amber-bg:#fdf3d7; --red:#b3261e; --red-bg:#fdecea;
+    --wa:#1d7a4c; --shadow:0 2px 10px rgba(20,40,28,.08); --radius:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10150f; --surface:#1a211a; --surface2:#232b23; --ink:#e8efe7; --ink2:#a7b5a6;
+      --line:#333d33; --brand:#3f9e68; --brand-ink:#0d1510; --brand-soft:#223528;
+      --amber:#e0aa3e; --amber-bg:#3a2f14; --red:#f0837c; --red-bg:#3d1d1a;
+      --wa:#3f9e68; --shadow:0 2px 10px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{font-size:16px}
+  html.large{font-size:19px}
+  body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button,[role="button"]{min-height:44px;cursor:pointer}
+  input,select,textarea{min-height:44px}
+  .hidden{display:none!important}
+
+  header.top{position:sticky;top:0;z-index:30;background:var(--brand);color:var(--brand-ink);padding:.65rem 1rem;box-shadow:var(--shadow)}
+  header.top .row{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  header.top .shop{font-weight:700;font-size:1.15rem}
+  header.top .owner{opacity:.85;font-size:.85rem}
+  header.top .spacer{flex:1}
+  .iconbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:inherit;border-radius:10px;padding:.35rem .8rem;font-size:.9rem}
+
+  nav.tabs{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+  nav.tabs .row{max-width:860px;margin:0 auto;display:flex;gap:.25rem;flex-wrap:wrap;padding:.35rem .5rem}
+  nav.tabs button{flex:1 1 30%;background:transparent;border:0;border-bottom:3px solid transparent;padding:.45rem .4rem;font-weight:600;color:var(--ink2);border-radius:8px 8px 0 0;white-space:nowrap}
+  nav.tabs button.active{color:var(--brand);border-bottom-color:var(--brand)}
+  @media (prefers-color-scheme: dark){ nav.tabs button.active{color:var(--ink)} }
+
+  main{max-width:860px;margin:0 auto;padding:1rem .9rem 5rem}
+  h1{font-size:1.35rem;margin:.2rem 0 .8rem}
+  h2{font-size:1.1rem;margin:1.2rem 0 .6rem}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);margin-bottom:.9rem}
+  .muted{color:var(--ink2);font-size:.92rem}
+  .small{font-size:.85rem}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);padding:.5rem 1rem;font-weight:600;text-decoration:none}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+  .btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn.wa{color:#0d1510} }
+  .btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+  .btn.ghost{background:transparent}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.block{width:100%}
+  .btnrow{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+  .btnrow .btn{flex:1 1 auto}
+
+  .alert{border-radius:var(--radius);padding:.9rem 1rem;margin-bottom:.9rem;border:1px solid}
+  .alert.amber{background:var(--amber-bg);border-color:var(--amber);color:var(--ink)}
+  .alert.red{background:var(--red-bg);border-color:var(--red);color:var(--ink)}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin-bottom:.9rem}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem;text-align:center}
+  .stat .v{font-size:1.3rem;font-weight:700}
+  .stat .k{color:var(--ink2);font-size:.85rem}
+
+  .toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem}
+  .toolbar input[type="search"]{flex:2 1 180px}
+  .toolbar select{flex:1 1 130px}
+  input[type="text"],input[type="tel"],input[type="number"],input[type="date"],input[type="search"],input[type="password"],select,textarea{
+    width:100%;padding:.5rem .7rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+  label.f{display:block;margin-bottom:.7rem;font-weight:600}
+  label.f span{display:block;margin-bottom:.25rem}
+  label.f .hint{font-weight:400;color:var(--ink2);font-size:.85rem}
+
+  .crow{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem .9rem;margin-bottom:.55rem;display:flex;gap:.7rem;align-items:center;box-shadow:var(--shadow)}
+  .crow .main{flex:1;min-width:0}
+  .crow .name{font-weight:700;font-size:1.05rem}
+  .crow .bal{font-weight:700;font-size:1.05rem;white-space:nowrap}
+  .badge{display:inline-block;border-radius:999px;padding:.08rem .6rem;font-size:.8rem;font-weight:700}
+  .badge.red{background:var(--red);color:#fff}
+  .badge.ok{background:var(--brand-soft);color:var(--brand)}
+  @media (prefers-color-scheme: dark){ .badge.ok{color:var(--ink)} }
+  .txrow{display:flex;gap:.6rem;align-items:baseline;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+  .txrow:last-child{border-bottom:0}
+  .txrow .amt{font-weight:700;white-space:nowrap}
+  .amt.debt{color:var(--red)} .amt.pay{color:var(--brand)}
+  @media (prefers-color-scheme: dark){ .amt.pay{color:#7cc79b} }
+
+  .overlay{position:fixed;inset:0;background:rgba(10,18,12,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0}
+  @media(min-width:640px){ .overlay{align-items:center;padding:1rem} }
+  .sheet{background:var(--surface);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:16px 16px 0 0;padding:1.1rem}
+  @media(min-width:640px){ .sheet{border-radius:16px} }
+  .sheet h2{margin-top:0}
+  .err{background:var(--red-bg);border:1px solid var(--red);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0;color:var(--ink)}
+  .okmsg{background:var(--brand-soft);border:1px solid var(--brand);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
+
+  #lockscreen{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:1rem}
+  #lockscreen .box{width:100%;max-width:380px;text-align:center}
+  #lockscreen input{text-align:center;font-size:1.4rem;letter-spacing:.3em}
+
+  #toast{position:fixed;bottom:1rem;right:50%;transform:translateX(50%);z-index:90;background:var(--ink);color:var(--bg);border-radius:12px;padding:.7rem 1rem;display:flex;gap:.8rem;align-items:center;box-shadow:var(--shadow);max-width:92vw}
+  #toast button{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:.3rem .9rem;font-weight:700}
+  .progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+  .progress i{display:block;height:100%;background:var(--brand)}
+  table.snap{width:100%;border-collapse:collapse}
+  table.snap td,table.snap th{padding:.45rem .3rem;border-bottom:1px solid var(--line);text-align:right;font-size:.92rem}
+  .skiplist{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;background:var(--surface2)}
+  footer{max-width:860px;margin:0 auto;padding:0 1rem 2rem;color:var(--ink2);font-size:.85rem;text-align:center}
+</style>
+
+
+
+<!-- شاشة القفل -->
+<div id="lockscreen" class="hidden">
+  <div class="box">
+    <div style="font-size:2.2rem" aria-hidden="true">🔒</div>
+    <h1 id="lockShop">دفتر ديون المحلات</h1>
+    <p class="muted">اكتب الرقم السري عشان تفتح الدفتر</p>
+    <form id="lockForm">
+      <input type="password" id="lockPin" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••" aria-label="الرقم السري">
+      <div id="lockErr" class="err hidden"></div>
+      <button class="btn primary block" type="submit" style="margin-top:.7rem">افتح الدفتر</button>
+    </form>
+    <p style="margin-top:1rem"><button type="button" class="btn ghost" id="forgotBtn">نسيت الرقم السري؟</button></p>
+    <div id="forgotMsg" class="err hidden">مفيش طريقة لاسترجاع الرقم السري لو نسيته، لأنه مش محفوظ كنص صريح. الحل: امسح بيانات التطبيق من إعدادات المتصفح (مسح بيانات الموقع)، وبعدين افتح التطبيق من جديد واستورد آخر نسخة احتياطية JSON كنت نزّلتها.</div>
+  </div>
+</div>
+
+<!-- شاشة الإعداد أول مرة -->
+<div id="setupScreen" class="">
+  <main>
+    <h1>أهلًا بيك في دفتر ديون المحلات 👋</h1>
+    <p class="muted">خطوة واحدة قبل ما نبدأ: عرّفنا بمحلك. تقدر تعدّل البيانات دي في أي وقت من الإعدادات.</p>
+    <form id="setupForm" class="card">
+      <label class="f"><span>اسم المحل</span><input type="text" id="setupShop" required="" placeholder="مثال: محل النور للبقالة"></label>
+      <label class="f"><span>العملة</span>
+        <select id="setupCurrency">
+          <option value="جنيه">جنيه مصري</option>
+          <option value="ريال">ريال سعودي</option>
+          <option value="درهم">درهم إماراتي</option>
+          <option value="دينار">دينار</option>
+          <option value="دولار">دولار</option>
+        </select>
+      </label>
+      <label class="f"><span>اسم صاحب المحل</span><input type="text" id="setupOwner" placeholder="اسمك (اختياري)"></label>
+      <button class="btn primary block" type="submit">ابدأ الشغل</button>
+    </form>
+  </main>
+</div>
+
+<!-- التطبيق -->
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="row">
+      <div>
+        <div class="shop" id="hdrShop">المحل</div>
+        <div class="owner" id="hdrOwner"></div>
+      </div>
+      <div class="spacer"></div>
+      <button class="iconbtn hidden" id="lockNowBtn" type="button">🔒 اقفل</button>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="أقسام التطبيق">
+    <div class="row" id="tabRow">
+      <button type="button" data-view="home" class="active">العملاء</button>
+      <button type="button" data-view="overdue">المتأخرون</button>
+      <button type="button" data-view="summary">الملخص الشهري</button>
+      <button type="button" data-view="settings">الإعدادات</button>
+      <button type="button" data-view="about">عن النسخة</button>
+    </div>
+  </nav>
+  <main id="viewRoot"></main>
+  <footer>دفتر ديون المحلات — النسخة التجارية · بياناتك محفوظة على جهازك بس</footer>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toast" class="hidden"><span id="toastMsg"></span><button type="button" id="toastUndo">تراجع</button></div>
+<input type="file" id="jsonFile" accept="application/json,.json" class="hidden">
+<input type="file" id="csvFile" accept="text/csv,.csv" class="hidden">
+
+<script>
+"use strict";
+/* ============================================================
+   CONFIG — إعدادات التواصل
+   WHATSAPP_NUMBER: رقم الواتساب (بالصيغة الدولية من غير + أو مسافات)
+   ⚠️ ده رقم نائب للتجربة — استبدله برقم الواتساب الحقيقي قبل النشر.
+   ============================================================ */
+var CONFIG = {
+  CONTACT_EMAIL: "dregypt2023@gmail.com"
+};
+
+var LS_KEY = "daftrDyounCommercialV2";
+var MAX_TX = 100000000; /* 1,000,000 جنيه بالقروش */
+var MONTHS_AR = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var DEFAULT_TEMPLATE = "أهلًا {customer}، بنفكّرك إن عليك مبلغ {amount} عند {shop}، وميعاد الدفع كان {date}. ياريت تسدّده في أقرب وقت. شكرًا لك.";
+
+/* ---------- أدوات الأرقام والتواريخ ---------- */
+function normDigits(s){
+  return String(s == null ? "" : s)
+    .replace(/[٠-٩]/g, function(c){ return "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(c)]; })
+    .replace(/[۰-۹]/g, function(c){ return "0123456789"["۰۱۲۳۴۵۶۷۸۹".indexOf(c)]; });
+}
+function toAr(s){
+  return String(s).replace(/[0-9]/g, function(c){ return "٠١٢٣٤٥٦٧٨٩"[+c]; });
+}
+function fmtMoney(piastres, withCur){
+  var v = (piastres || 0) / 100;
+  var txt;
+  try { txt = new Intl.NumberFormat("ar-EG",{minimumFractionDigits:2, maximumFractionDigits:2}).format(v); }
+  catch(e){ txt = toAr(v.toFixed(2)); }
+  return withCur === false ? txt : txt + " " + state.settings.currency;
+}
+function fmtDate(iso){
+  if(!iso) return "—";
+  var p = iso.split("-");
+  if(p.length !== 3) return iso;
+  return toAr(p[2] + "/" + p[1] + "/" + p[0]);
+}
+function fmtDateTime(ts){
+  if(!ts) return "لسه معملتش أي نسخة احتياطية";
+  var d = new Date(ts);
+  var date = toAr(d.getDate() + "/" + (d.getMonth()+1) + "/" + d.getFullYear());
+  var h = d.getHours(), m = d.getMinutes();
+  var hh = ((h + 11) % 12) + 1, ap = h < 12 ? "ص" : "م";
+  var time = toAr(hh + ":" + (m < 10 ? "0" : "") + m) + " " + ap;
+  return date + " — " + time;
+}
+function todayISO(){
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+/* تحويل مبلغ مكتوب (أرقام عربية أو إنجليزية) لقروش — يرجع null لو غلط */
+function parseAmount(raw){
+  var s = normDigits(String(raw || "")).trim().replace(/٫/g, ".").replace(/,/g, "").replace(/\s/g, "");
+  if(!s || !/^\d+(\.\d{1,2})?$/.test(s)) return null;
+  var parts = s.split(".");
+  var p = parseInt(parts[0], 10) * 100 + (parts[1] ? parseInt((parts[1] + "0").slice(0,2), 10) : 0);
+  if(isNaN(p) || p <= 0 || p > MAX_TX) return null;
+  return p;
+}
+/* هاش بسيط متكرر للرقم السري — مش نص صريح أبدًا */
+function hashPin(pin){
+  var h1 = 0xdeadbeef, h2 = 0x41c6ce57, s = "dftr$" + pin + "$dyoun";
+  for(var r = 0; r < 60; r++){
+    for(var i = 0; i < s.length; i++){
+      var ch = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    s = (h1 >>> 0).toString(16) + s + (h2 >>> 0).toString(16);
+  }
+  return "h" + (h1 >>> 0).toString(16) + (h2 >>> 0).toString(16);
+}
+function intlPhone(phone){
+  var d = normDigits(phone || "").replace(/\D/g, "");
+  if(!d) return "";
+  if(d.length === 11 && d.charAt(0) === "0") return "2" + d;         /* 01xxxxxxxxx -> 201xxxxxxxxx */
+  if(d.length === 10 && d.charAt(0) === "1") return "20" + d;
+  return d;
+}
+
+/* ---------- الحالة ---------- */
+function seedData(){
+  var y = new Date(); y.setDate(y.getDate() - 5);
+  var due = y.getFullYear() + "-" + String(y.getMonth()+1).padStart(2,"0") + "-" + String(y.getDate()).padStart(2,"0");
+  var cid = uid();
+  return {
+    settings: { shopName: "", currency: "جنيه", ownerName: "", setupDone: false, largeFont: false, reminderTemplate: DEFAULT_TEMPLATE },
+    pinHash: null,
+    customers: [ { id: cid, name: "تجربة - عميل متأخر", phone: "01000000000", dueDate: due, note: "عميل تجريبي — امسحه من الإعدادات بزر «ابدأ استخدام حقيقي» لما تبدأ شغل بجد", createdAt: Date.now() } ],
+    transactions: [ { id: uid(), customerId: cid, type: "debt", amount: 200000, date: todayISO(), note: "دين تجريبي", createdAt: Date.now() } ],
+    snapshots: [],
+    lastBackupAt: null
+  };
+}
+var state;
+function loadState(){
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if(raw){ state = JSON.parse(raw); if(state && state.settings) return; }
+  } catch(e){}
+  state = seedData(); saveState();
+}
+function saveState(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e){} }
+function pushSnapshot(label){
+  state.snapshots.unshift({ id: uid(), ts: Date.now(), label: label, customers: JSON.parse(JSON.stringify(state.customers)), transactions: JSON.parse(JSON.stringify(state.transactions)) });
+  state.snapshots = state.snapshots.slice(0, 3);
+}
+function balanceOf(cid){
+  var b = 0;
+  state.transactions.forEach(function(t){ if(t.customerId === cid) b += (t.type === "debt" ? t.amount : -t.amount); });
+  return b;
+}
+function customerById(id){ for(var i=0;i<state.customers.length;i++) if(state.customers[i].id===id) return state.customers[i]; return null; }
+function isOverdue(c){
+  return c.dueDate && c.dueDate < todayISO() && balanceOf(c.id) > 0;
+}
+</script>
+<script>
+"use strict";
+/* ---------- التنقل والحالة المؤقتة ---------- */
+var currentView = "home";
+var currentCustomerId = null;
+var searchTerm = "", searchTimer = null;
+var filterMode = "all", sortMode = "name";
+var unlocked = false;
+var pendingUndo = null, undoTimer = null;
+
+var viewRoot = document.getElementById("viewRoot");
+var modalRoot = document.getElementById("modalRoot");
+
+function showScreen(){
+  var lockEl = document.getElementById("lockscreen");
+  var setupEl = document.getElementById("setupScreen");
+  var appEl = document.getElementById("app");
+  lockEl.classList.add("hidden"); setupEl.classList.add("hidden"); appEl.classList.add("hidden");
+  document.getElementById("lockShop").textContent = state.settings.shopName || "دفتر ديون المحلات";
+  if(state.pinHash && !unlocked){ lockEl.classList.remove("hidden"); return; }
+  if(!state.settings.setupDone){ setupEl.classList.remove("hidden"); return; }
+  appEl.classList.remove("hidden");
+  document.getElementById("hdrShop").textContent = state.settings.shopName || "دفتر ديون المحلات";
+  document.getElementById("hdrOwner").textContent = state.settings.ownerName ? "صاحب المحل: " + state.settings.ownerName : "";
+  document.getElementById("lockShop").textContent = state.settings.shopName || "دفتر ديون المحلات";
+  document.getElementById("lockNowBtn").classList.toggle("hidden", !state.pinHash);
+  document.documentElement.classList.toggle("large", !!state.settings.largeFont);
+  renderView();
+}
+function setView(v){
+  currentView = v; currentCustomerId = null;
+  var btns = document.querySelectorAll("#tabRow button");
+  btns.forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-view") === v); });
+  renderView();
+  window.scrollTo(0,0);
+}
+function renderView(){
+  if(currentCustomerId){ renderCustomer(); return; }
+  if(currentView === "home") renderHome();
+  else if(currentView === "overdue") renderOverdue();
+  else if(currentView === "summary") renderSummary();
+  else if(currentView === "settings") renderSettings();
+  else if(currentView === "about") renderAbout();
+}
+document.getElementById("tabRow").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-view]"); if(b) setView(b.getAttribute("data-view"));
+});
+
+/* ---------- تنبيه النسخة الاحتياطية ---------- */
+function backupAlertHTML(){
+  var stale = !state.lastBackupAt || (Date.now() - state.lastBackupAt > 7 * 24 * 3600 * 1000);
+  if(!stale) return "";
+  var msg = !state.lastBackupAt
+    ? "لسه معملتش أي نسخة احتياطية لبياناتك. اعمل نسخة دلوقتي عشان بياناتك متضيعش لو المتصفح اتمسح."
+    : "عدّى أكتر من ٧ أيام على آخر نسخة احتياطية نزّلتها. اعمل نسخة جديدة وانت مطمّن.";
+  return '<div class="alert amber"><strong>⚠️ نسخة احتياطية:</strong> ' + msg +
+    '<div class="btnrow"><button type="button" class="btn primary" data-act="backupNow">اعمل نسخة</button></div></div>';
+}
+
+/* ---------- الشاشة الرئيسية: العملاء ---------- */
+function filteredCustomers(){
+  var list = state.customers.slice();
+  if(searchTerm){
+    var q = normDigits(searchTerm).toLowerCase();
+    list = list.filter(function(c){
+      return c.name.toLowerCase().indexOf(q) > -1 || normDigits(c.phone || "").indexOf(q) > -1;
+    });
+  }
+  if(filterMode === "withBalance") list = list.filter(function(c){ return balanceOf(c.id) > 0; });
+  else if(filterMode === "overdue") list = list.filter(isOverdue);
+  else if(filterMode === "settled") list = list.filter(function(c){ return balanceOf(c.id) <= 0; });
+  if(sortMode === "name") list.sort(function(a,b){ return a.name.localeCompare(b.name, "ar"); });
+  else if(sortMode === "balanceDesc") list.sort(function(a,b){ return balanceOf(b.id) - balanceOf(a.id); });
+  else if(sortMode === "newest") list.sort(function(a,b){ return b.createdAt - a.createdAt; });
+  else if(sortMode === "overdueFirst") list.sort(function(a,b){
+    var ao = isOverdue(a), bo = isOverdue(b);
+    if(ao && bo) return (a.dueDate || "").localeCompare(b.dueDate || "");
+    if(ao) return -1; if(bo) return 1;
+    return balanceOf(b.id) - balanceOf(a.id);
+  });
+  return list;
+}
+function customerRowHTML(c){
+  var bal = balanceOf(c.id), od = isOverdue(c);
+  var html = '<div class="crow"><div class="main">' +
+    '<div class="name">' + esc(c.name) + '</div>' +
+    '<div class="muted small">' + (c.phone ? "📱 " + toAr(normDigits(c.phone)) : "من غير رقم موبايل") +
+    (c.dueDate ? " · هيدفع: " + fmtDate(c.dueDate) : "") + '</div>' +
+    (od ? '<span class="badge red">عدّى ميعاد الدفع</span>' : (bal <= 0 ? '<span class="badge ok">مسدّد</span>' : "")) +
+    '</div>' +
+    '<div class="bal" style="color:' + (bal > 0 ? "var(--red)" : "var(--brand)") + '">' + fmtMoney(bal) + '</div>' +
+    '<button type="button" class="btn" data-open="' + c.id + '">فتح</button></div>';
+  return html;
+}
+function renderHome(){
+  var totalDue = 0, overdueTotal = 0, overdueCount = 0;
+  state.customers.forEach(function(c){
+    var b = balanceOf(c.id); if(b > 0) totalDue += b;
+    if(isOverdue(c)){ overdueTotal += b; overdueCount++; }
+  });
+  var list = filteredCustomers();
+  var html = backupAlertHTML();
+  html += '<h1>العملاء</h1>';
+  html += '<div class="stats">' +
+    '<div class="stat"><div class="v">' + toAr(state.customers.length) + '</div><div class="k">عميل</div></div>' +
+    '<div class="stat"><div class="v">' + fmtMoney(totalDue) + '</div><div class="k">إجمالي اللي لينا برّه</div></div>' +
+    '<div class="stat"><div class="v" style="color:var(--red)">' + fmtMoney(overdueTotal) + '</div><div class="k">متأخر (' + toAr(overdueCount) + ' عميل)</div></div></div>';
+  html += '<div class="toolbar">' +
+    '<input type="search" id="searchBox" placeholder="دوّر باسم العميل أو رقم الموبايل…" value="' + esc(searchTerm) + '" />' +
+    '<select id="filterSel" aria-label="فلترة العملاء">' +
+      '<option value="all"' + (filterMode==="all"?" selected":"") + '>كل العملاء</option>' +
+      '<option value="withBalance"' + (filterMode==="withBalance"?" selected":"") + '>عليهم رصيد بس</option>' +
+      '<option value="overdue"' + (filterMode==="overdue"?" selected":"") + '>المتأخرون بس</option>' +
+      '<option value="settled"' + (filterMode==="settled"?" selected":"") + '>المسدّدين بس</option></select>' +
+    '<select id="sortSel" aria-label="ترتيب العملاء">' +
+      '<option value="name"' + (sortMode==="name"?" selected":"") + '>بالاسم</option>' +
+      '<option value="balanceDesc"' + (sortMode==="balanceDesc"?" selected":"") + '>الأعلى رصيدًا</option>' +
+      '<option value="overdueFirst"' + (sortMode==="overdueFirst"?" selected":"") + '>الأقدم تأخرًا أولًا</option>' +
+      '<option value="newest"' + (sortMode==="newest"?" selected":"") + '>الأحدث إضافة</option></select></div>';
+  html += '<div class="btnrow"><button type="button" class="btn primary" data-act="addCustomer">＋ إضافة عميل</button>' +
+    '<button type="button" class="btn" data-act="exportCsv">تصدير CSV</button>' +
+    '<button type="button" class="btn" data-act="importCsv">استيراد CSV</button></div>';
+  if(filterMode === "overdue"){
+    html += '<div class="alert red">إجمالي المتأخر: <strong>' + fmtMoney(overdueTotal) + '</strong> على ' + toAr(overdueCount) + ' عميل.</div>';
+  }
+  if(!list.length) html += '<div class="card muted">مفيش عملاء مطابقين. ضيف أول عميل من زرار «إضافة عميل».</div>';
+  list.forEach(function(c){ html += customerRowHTML(c); });
+  viewRoot.innerHTML = html;
+  var sb = document.getElementById("searchBox");
+  sb.addEventListener("input", function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){
+      searchTerm = sb.value; var pos = sb.selectionStart;
+      renderHome();
+      var nb = document.getElementById("searchBox"); nb.focus();
+      try { nb.setSelectionRange(pos, pos); } catch(e){}
+    }, 300);
+  });
+  document.getElementById("filterSel").addEventListener("change", function(){ filterMode = this.value; renderHome(); });
+  document.getElementById("sortSel").addEventListener("change", function(){ sortMode = this.value; renderHome(); });
+}
+
+/* ---------- المتأخرون ---------- */
+function renderOverdue(){
+  var list = state.customers.filter(isOverdue);
+  list.sort(function(a,b){ return (a.dueDate || "").localeCompare(b.dueDate || ""); });
+  var total = 0; list.forEach(function(c){ total += balanceOf(c.id); });
+  var html = '<h1>المتأخرون عن الدفع</h1>';
+  html += '<div class="alert red">إجمالي المتأخر: <strong>' + fmtMoney(total) + '</strong> على ' + toAr(list.length) + ' عميل — مرتبين من الأقدم تأخرًا.</div>';
+  if(!list.length) html += '<div class="card">🎉 مفيش متأخرين دلوقتي. كل العملاء ملتزمين بمواعيدهم.</div>';
+  list.forEach(function(c){
+    var intl = intlPhone(c.phone);
+    html += '<div class="crow"><div class="main"><div class="name">' + esc(c.name) + '</div>' +
+      '<div class="muted small">المتبقي: <strong>' + fmtMoney(balanceOf(c.id)) + '</strong> · ميعاد الدفع كان: ' + fmtDate(c.dueDate) + '</div>' +
+      '<span class="badge red">عدّى ميعاد الدفع</span></div>' +
+      '<button type="button" class="btn" data-open="' + c.id + '">فتح</button>' +
+      (intl
+        ? '<button type="button" class="btn wa" data-wa="' + c.id + '">ذكّره على واتساب</button>'
+        : '<button type="button" class="btn wa" disabled title="مفيش رقم موبايل مسجل">مفيش رقم موبايل مسجل</button>') +
+      '</div>';
+  });
+  viewRoot.innerHTML = html;
+}
+
+/* ---------- صفحة العميل ---------- */
+function reminderText(c){
+  var tpl = state.settings.reminderTemplate || DEFAULT_TEMPLATE;
+  return tpl.split("{customer}").join(c.name)
+    .split("{amount}").join(fmtMoney(balanceOf(c.id)))
+    .split("{shop}").join(state.settings.shopName || "المحل")
+    .split("{date}").join(fmtDate(c.dueDate));
+}
+function openWhatsApp(cid){
+  var c = customerById(cid); if(!c) return;
+  var intl = intlPhone(c.phone); if(!intl) return;
+  var url = "https://wa.me/" + intl + "?text=" + encodeURIComponent(reminderText(c));
+  window.open(url, "_blank");
+}
+function renderCustomer(){
+  var c = customerById(currentCustomerId);
+  if(!c){ currentCustomerId = null; renderView(); return; }
+  var bal = balanceOf(c.id), od = isOverdue(c), intl = intlPhone(c.phone);
+  var txs = state.transactions.filter(function(t){ return t.customerId === c.id; })
+    .sort(function(a,b){ return (b.date + b.createdAt).localeCompare(a.date + a.createdAt); });
+  var html = '<button type="button" class="btn ghost" data-act="back">→ رجوع للعملاء</button>';
+  html += '<div class="card"><h1 style="margin-bottom:.2rem">' + esc(c.name) + '</h1>' +
+    '<div class="muted">' + (c.phone ? "📱 " + toAr(normDigits(c.phone)) : "مفيش رقم موبايل مسجل") + '</div>' +
+    (c.note ? '<div class="muted">' + esc(c.note) + '</div>' : "") +
+    '<div style="font-size:1.5rem;font-weight:700;margin:.5rem 0;color:' + (bal > 0 ? "var(--red)" : "var(--brand)") + '">الرصيد المتبقي: ' + fmtMoney(bal) + '</div>' +
+    '<div>ميعاد الدفع (هيدفع إمتى): <strong>' + fmtDate(c.dueDate) + '</strong> ' +
+    (od ? '<span class="badge red">عدّى ميعاد الدفع</span>' : "") + '</div>' +
+    '<div class="btnrow">' +
+      '<button type="button" class="btn primary" data-act="addDebt">＋ دين جديد</button>' +
+      '<button type="button" class="btn" data-act="addPayment">💵 تسجيل دفعة</button></div>' +
+    '<div class="btnrow">' +
+      (intl
+        ? '<button type="button" class="btn wa" data-wa="' + c.id + '">ذكّره على واتساب</button>'
+        : '<button type="button" class="btn wa" disabled>ذكّره على واتساب</button><span class="muted small" style="align-self:center">مفيش رقم موبايل مسجل</span>') +
+    '</div>' +
+    '<div class="btnrow">' +
+      '<button type="button" class="btn" data-act="editCustomer">تعديل بيانات العميل</button>' +
+      '<button type="button" class="btn danger" data-act="deleteCustomer">حذف العميل</button></div></div>';
+  html += '<div class="card"><h2 style="margin-top:0">الحركات</h2>';
+  if(!txs.length) html += '<p class="muted">مفيش حركات لسه.</p>';
+  txs.forEach(function(t){
+    html += '<div class="txrow"><div style="flex:1"><strong>' + (t.type === "debt" ? "دين" : "دفعة") + '</strong>' +
+      ' <span class="muted small">' + fmtDate(t.date) + (t.note ? " · " + esc(t.note) : "") + '</span></div>' +
+      '<span class="amt ' + (t.type === "debt" ? "debt" : "pay") + '">' + (t.type === "debt" ? "+" : "−") + " " + fmtMoney(t.amount) + '</span>' +
+      '<button type="button" class="btn ghost" data-deltx="' + t.id + '" aria-label="حذف الحركة">🗑</button></div>';
+  });
+  html += '</div>';
+  viewRoot.innerHTML = html;
+}
+
+/* ---------- الملخص الشهري ---------- */
+var sumMonth = new Date().getMonth(), sumYear = new Date().getFullYear();
+function renderSummary(){
+  var years = {};
+  state.transactions.forEach(function(t){ years[+t.date.split("-")[0]] = true; });
+  years[sumYear] = true; years[new Date().getFullYear()] = true;
+  var yearOpts = Object.keys(years).sort().map(function(y){
+    return '<option value="' + y + '"' + (+y === sumYear ? " selected" : "") + '>' + toAr(y) + '</option>';
+  }).join("");
+  var monthOpts = MONTHS_AR.map(function(m, i){
+    return '<option value="' + i + '"' + (i === sumMonth ? " selected" : "") + '>' + m + '</option>';
+  }).join("");
+  var sold = 0, collected = 0;
+  state.transactions.forEach(function(t){
+    var p = t.date.split("-");
+    if(+p[0] === sumYear && (+p[1] - 1) === sumMonth){
+      if(t.type === "debt") sold += t.amount; else collected += t.amount;
+    }
+  });
+  var net = sold - collected;
+  var pct = sold > 0 ? Math.round(collected / sold * 100) : 0;
+  var html = '<h1>الملخص الشهري</h1><div class="card">' +
+    '<div class="toolbar"><select id="sumMonthSel" aria-label="الشهر">' + monthOpts + '</select>' +
+    '<select id="sumYearSel" aria-label="السنة">' + yearOpts + '</select></div>' +
+    '<div class="stats">' +
+    '<div class="stat"><div class="v">' + fmtMoney(sold) + '</div><div class="k">مباع آجل (ديون جديدة)</div></div>' +
+    '<div class="stat"><div class="v">' + fmtMoney(collected) + '</div><div class="k">محصّل (دفعات)</div></div>' +
+    '<div class="stat"><div class="v">' + fmtMoney(net) + '</div><div class="k">الصافي (لسه برّه من الشهر ده)</div></div></div>' +
+    '<div class="k muted" style="margin-bottom:.3rem">نسبة التحصيل: ' + toAr(pct) + '٪ من مبيعات الشهر الآجلة</div>' +
+    '<div class="progress"><i style="width:' + Math.min(100, pct) + '%"></i></div></div>';
+  viewRoot.innerHTML = html;
+  document.getElementById("sumMonthSel").addEventListener("change", function(){ sumMonth = +this.value; renderSummary(); });
+  document.getElementById("sumYearSel").addEventListener("change", function(){ sumYear = +this.value; renderSummary(); });
+}
+</script>
+<script>
+"use strict";
+/* ---------- الإعدادات ---------- */
+function renderSettings(){
+  var s = state.settings;
+  var snapRows = state.snapshots.map(function(sn){
+    return '<tr><td>' + esc(sn.label) + '<br><span class="muted small">' + fmtDateTime(sn.ts) + ' · ' + toAr(sn.customers.length) + ' عميل، ' + toAr(sn.transactions.length) + ' حركة</span></td>' +
+      '<td><button type="button" class="btn" data-restore="' + sn.id + '">استرجاع</button></td></tr>';
+  }).join("");
+  var pinSection;
+  if(!state.pinHash){
+    pinSection = '<p class="muted">القفل مش مفعّل. فعّله برقم سري من ٤ لـ ٦ أرقام عشان محدش يفتح الدفتر غيرك.</p>' +
+      '<form id="pinSetForm"><label class="f"><span>الرقم السري الجديد</span><input type="password" id="pinNew" inputmode="numeric" maxlength="6" /></label>' +
+      '<label class="f"><span>اكتبه تاني للتأكيد</span><input type="password" id="pinNew2" inputmode="numeric" maxlength="6" /></label>' +
+      '<div class="err hidden" id="pinErr"></div><button class="btn primary" type="submit">تفعيل القفل</button></form>';
+  } else {
+    pinSection = '<p class="muted">القفل مفعّل ✅ الرقم السري محفوظ مشفّر (hash) ومش كنص صريح.</p>' +
+      '<h3>تغيير الرقم السري</h3><form id="pinChangeForm">' +
+      '<label class="f"><span>الرقم السري الحالي</span><input type="password" id="pinOld" inputmode="numeric" maxlength="6" /></label>' +
+      '<label class="f"><span>الرقم السري الجديد (٤–٦ أرقام)</span><input type="password" id="pinChNew" inputmode="numeric" maxlength="6" /></label>' +
+      '<label class="f"><span>الرقم الجديد تاني للتأكيد</span><input type="password" id="pinChNew2" inputmode="numeric" maxlength="6" /></label>' +
+      '<div class="err hidden" id="pinErr"></div><button class="btn primary" type="submit">غيّر الرقم السري</button></form>' +
+      '<h3>إلغاء القفل</h3><form id="pinRemoveForm">' +
+      '<label class="f"><span>الرقم السري الحالي</span><input type="password" id="pinRem" inputmode="numeric" maxlength="6" /></label>' +
+      '<div class="err hidden" id="pinRemErr"></div><button class="btn danger" type="submit">إلغاء القفل</button></form>';
+  }
+  var sample = { name: "أحمد محمد", phone: "01012345678", dueDate: todayISO(), id: "sample" };
+  var html = '<h1>الإعدادات</h1>' +
+  '<div class="card"><h2 style="margin-top:0">بيانات المحل</h2><form id="shopForm">' +
+    '<label class="f"><span>اسم المحل</span><input type="text" id="setShop" value="' + esc(s.shopName) + '" required /></label>' +
+    '<label class="f"><span>العملة</span><select id="setCurrency">' +
+      ["جنيه","ريال","درهم","دينار","دولار"].map(function(cur){ return '<option value="' + cur + '"' + (s.currency === cur ? " selected" : "") + '>' + cur + '</option>'; }).join("") + '</select></label>' +
+    '<label class="f"><span>اسم صاحب المحل</span><input type="text" id="setOwner" value="' + esc(s.ownerName) + '" /></label>' +
+    '<button class="btn primary" type="submit">حفظ بيانات المحل</button> <span class="okmsg hidden" id="shopSaved">اتحفظت ✅</span></form></div>' +
+
+  '<div class="card"><h2 style="margin-top:0">قالب رسالة التذكير على واتساب</h2>' +
+    '<p class="muted small">المتغيرات المتاحة: {customer} اسم العميل · {amount} المبلغ المتبقي · {shop} اسم المحل · {date} تاريخ ميعاد الدفع</p>' +
+    '<label class="f"><span>نص القالب</span><textarea id="tplText" rows="4">' + esc(s.reminderTemplate || DEFAULT_TEMPLATE) + '</textarea></label>' +
+    '<div class="muted small">معاينة حية:</div><div class="okmsg" id="tplPreview"></div>' +
+    '<button class="btn primary" type="button" data-act="saveTemplate">حفظ القالب</button> <span class="okmsg hidden" id="tplSaved">اتحفظ ✅</span></div>' +
+
+  '<div class="card"><h2 style="margin-top:0">المظهر</h2>' +
+    '<label style="display:flex;gap:.6rem;align-items:center;padding:.4rem 0"><input type="checkbox" id="largeFontChk" style="width:26px;height:26px;min-height:26px"' + (s.largeFont ? " checked" : "") + ' /> خط كبير وأزرار لمس أوضح (٤٤ بكسل)</label></div>' +
+
+  '<div class="card"><h2 style="margin-top:0">النسخة الاحتياطية (JSON)</h2>' +
+    '<p class="muted">آخر نسخة احتياطية نزّلتها: <strong>' + fmtDateTime(state.lastBackupAt) + '</strong></p>' +
+    '<div class="btnrow"><button type="button" class="btn primary" data-act="backupNow">تصدير نسخة احتياطية JSON</button>' +
+    '<button type="button" class="btn" data-act="importJson">استيراد نسخة احتياطية JSON</button></div>' +
+    '<p class="muted small">الاستيراد بيبدّل كل البيانات الحالية — وبيتاخد لقطة أمان قبلها تلقائيًا.</p></div>' +
+
+  '<div class="card"><h2 style="margin-top:0">استيراد وتصدير CSV (Excel)</h2>' +
+    '<div class="btnrow"><button type="button" class="btn" data-act="exportCsv">تصدير CSV</button>' +
+    '<button type="button" class="btn" data-act="importCsv">استيراد CSV</button>' +
+    '<button type="button" class="btn" data-act="csvTemplate">نموذج للاستيراد</button></div>' +
+    '<p class="muted small">الملف بصيغة UTF-8 مع BOM وفاصل ( ; أو , ) بيتم اكتشافه تلقائيًا، والأرقام العربية والتواريخ بصيغة dd/mm/yyyy أو yyyy-mm-dd مقبولة.</p></div>' +
+
+  '<div class="card"><h2 style="margin-top:0">لقطات الاسترجاع الداخلية</h2>' +
+    (state.snapshots.length
+      ? '<table class="snap">' + snapRows + '</table><p class="muted small">بيتحفظ آخر ٣ لقطات بعد كل تغيير مهم، والاسترجاع بيطلب تأكيد قبل الاستبدال.</p>'
+      : '<p class="muted">مفيش لقطات لسه — بتتاخد تلقائيًا قبل أي تغيير مهم (حذف، استيراد، استرجاع…).</p>') + '</div>' +
+
+  '<div class="card"><h2 style="margin-top:0">🔒 القفل بالرقم السري</h2>' + pinSection + '</div>' +
+
+  '<div class="card"><h2 style="margin-top:0">ابدأ استخدام حقيقي</h2>' +
+    '<p class="muted">بيمسح كل العملاء والحركات (بما فيهم العميل التجريبي) عشان تبدأ ببيانات محلك الحقيقية. إعدادات المحل والقفل هيفضلوا زي ما هم، وبيتاخد لقطة أمان قبل المسح.</p>' +
+    '<button type="button" class="btn danger" data-act="startReal">ابدأ استخدام حقيقي — مسح البيانات التجريبية</button></div>';
+
+  viewRoot.innerHTML = html;
+
+  document.getElementById("shopForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    state.settings.shopName = document.getElementById("setShop").value.trim();
+    state.settings.currency = document.getElementById("setCurrency").value;
+    state.settings.ownerName = document.getElementById("setOwner").value.trim();
+    saveState(); document.getElementById("shopSaved").classList.remove("hidden"); showScreen();
+  });
+  var tplText = document.getElementById("tplText"), tplPrev = document.getElementById("tplPreview");
+  function updPreview(){
+    var savedTpl = state.settings.reminderTemplate;
+    state.settings.reminderTemplate = tplText.value;
+    var fakeBal = 150050;
+    var txt = (tplText.value || "")
+      .split("{customer}").join("أحمد محمد")
+      .split("{amount}").join(fmtMoney(fakeBal))
+      .split("{shop}").join(state.settings.shopName || "محل النور")
+      .split("{date}").join(fmtDate(todayISO()));
+    tplPrev.textContent = txt;
+    state.settings.reminderTemplate = savedTpl;
+  }
+  tplText.addEventListener("input", updPreview); updPreview();
+  document.getElementById("largeFontChk").addEventListener("change", function(){
+    state.settings.largeFont = this.checked; saveState();
+    document.documentElement.classList.toggle("large", this.checked);
+  });
+  var setF = document.getElementById("pinSetForm");
+  if(setF) setF.addEventListener("submit", function(e){
+    e.preventDefault();
+    var a = normDigits(document.getElementById("pinNew").value).trim();
+    var b = normDigits(document.getElementById("pinNew2").value).trim();
+    var err = document.getElementById("pinErr");
+    if(!/^\d{4,6}$/.test(a)){ err.textContent = "الرقم السري لازم يكون من ٤ لـ ٦ أرقام بس."; err.classList.remove("hidden"); return; }
+    if(a !== b){ err.textContent = "الرقمين مش زي بعض — راجعهم وحاول تاني."; err.classList.remove("hidden"); return; }
+    state.pinHash = hashPin(a); saveState(); unlocked = true; showScreen();
+  });
+  var chF = document.getElementById("pinChangeForm");
+  if(chF) chF.addEventListener("submit", function(e){
+    e.preventDefault();
+    var oldP = normDigits(document.getElementById("pinOld").value).trim();
+    var n1 = normDigits(document.getElementById("pinChNew").value).trim();
+    var n2 = normDigits(document.getElementById("pinChNew2").value).trim();
+    var err = document.getElementById("pinErr");
+    if(hashPin(oldP) !== state.pinHash){ err.textContent = "الرقم السري الحالي مش صح — راجعه وحاول تاني."; err.classList.remove("hidden"); return; }
+    if(!/^\d{4,6}$/.test(n1)){ err.textContent = "الرقم السري الجديد لازم يكون من ٤ لـ ٦ أرقام بس."; err.classList.remove("hidden"); return; }
+    if(n1 !== n2){ err.textContent = "الرقمين الجداد مش زي بعض — راجعهم وحاول تاني."; err.classList.remove("hidden"); return; }
+    state.pinHash = hashPin(n1); saveState(); renderSettings();
+    toast("اتغيّر الرقم السري ✅", false);
+  });
+  var rmF = document.getElementById("pinRemoveForm");
+  if(rmF) rmF.addEventListener("submit", function(e){
+    e.preventDefault();
+    var cur = normDigits(document.getElementById("pinRem").value).trim();
+    var err = document.getElementById("pinRemErr");
+    if(hashPin(cur) !== state.pinHash){ err.textContent = "الرقم السري الحالي مش صح — راجعه وحاول تاني."; err.classList.remove("hidden"); return; }
+    state.pinHash = null; saveState(); showScreen();
+  });
+  viewRoot.querySelectorAll("[data-restore]").forEach(function(b){
+    b.addEventListener("click", function(){ askRestoreSnapshot(b.getAttribute("data-restore")); });
+  });
+}
+
+/* ---------- عن النسخة ---------- */
+function renderAbout(){
+  viewRoot.innerHTML =
+  '<h1>عن النسخة التجارية</h1><div class="card">' +
+  '<p style="font-size:1.15rem"><strong>دفتر ديون المحلات — النسخة التجارية</strong></p>' +
+  '<p>السعر: <strong style="font-size:1.25rem">' + toAr("299") + ' ' + esc(state.settings.currency) + '</strong> — <strong>دفعة واحدة بس</strong>، بلا اشتراك شهري وبلا إعلانات. تدفع مرة وتفضل النسخة معاك على طول.</p>' +
+  '<h2>المميزات</h2><ul style="padding-inline-start:1.2rem;line-height:2">' +
+  '<li>عملاء وديون ودفعات، والرصيد بيتحسب تلقائيًا بالقروش بدقة.</li>' +
+  '<li>ميعاد دفع «هيدفع إمتى» لكل عميل، وشارة حمراء «عدّى ميعاد الدفع» للمتأخرين.</li>' +
+  '<li>تذكير واتساب للمتأخر بضغطة واحدة، بقالب رسالة تقدر تعدّله.</li>' +
+  '<li>ملخص شهري: مباع آجل / محصّل / صافي + نسبة تحصيل.</li>' +
+  '<li>قفل برقم سري (PIN) محفوظ مشفّرًا — بياناتك مش باينة لحد غيرك.</li>' +
+  '<li>نسخ احتياطي JSON + لقطات استرجاع داخلية + تراجع عن الحذف.</li>' +
+  '<li>استيراد وتصدير CSV متوافق مع Excel (أرقام عربية وتواريخ عربية).</li>' +
+  '<li>بحث وفلترة وفرز — منهم فلتر المتأخرين والأقدم تأخرًا أولًا.</li>' +
+  '<li>بيشتغل على الموبايل من غير نت، وبياناتك على جهازك بس — مش بتطلع لأي سيرفر.</li>' +
+  '<li>خط كبير وأزرار لمس واضحة ٤٤ بكسل.</li></ul>' +
+  '<p class="muted">للدعم والتواصل بالإيميل: <span dir="ltr">' + CONFIG.CONTACT_EMAIL + '</span></p></div>';
+}
+
+/* ---------- النوافذ (مودال) ---------- */
+function openModal(html){
+  modalRoot.innerHTML = '<div class="overlay" id="ovl"><div class="sheet">' + html + '</div></div>';
+  document.getElementById("ovl").addEventListener("click", function(e){ if(e.target === this) closeModal(); });
+}
+function closeModal(){ modalRoot.innerHTML = ""; }
+function modalErr(id, msg){
+  var el = document.getElementById(id);
+  if(el){ el.textContent = msg; el.classList.remove("hidden"); }
+}
+function customerFormHTML(c){
+  c = c || { name: "", phone: "", dueDate: "", note: "" };
+  return '<h2>' + (c.id ? "تعديل بيانات العميل" : "إضافة عميل جديد") + '</h2>' +
+  '<form id="custForm">' +
+  '<label class="f"><span>اسم العميل</span><input type="text" id="cfName" value="' + esc(c.name) + '" required /></label>' +
+  '<label class="f"><span>رقم الموبايل</span><input type="tel" id="cfPhone" value="' + esc(c.phone) + '" placeholder="01xxxxxxxxx" /><span class="hint">مطلوب عشان تذكير الواتساب — الأرقام العربية ٠-٩ مقبولة.</span></label>' +
+  '<label class="f"><span>هيدفع إمتى؟ (ميعاد الدفع)</span><input type="date" id="cfDue" value="' + esc(c.dueDate || "") + '" /></label>' +
+  '<label class="f"><span>ملحوظة</span><input type="text" id="cfNote" value="' + esc(c.note || "") + '" /></label>' +
+  '<div class="err hidden" id="cfErr"></div>' +
+  '<div class="btnrow"><button class="btn primary" type="submit">حفظ</button><button class="btn" type="button" data-close>إلغاء</button></div></form>';
+}
+function openCustomerForm(c){
+  openModal(customerFormHTML(c));
+  modalRoot.querySelector("[data-close]").addEventListener("click", closeModal);
+  document.getElementById("custForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("cfName").value.trim();
+    if(!name){ modalErr("cfErr", "اكتب اسم العميل الأول."); return; }
+    var phone = normDigits(document.getElementById("cfPhone").value).replace(/[^\d+]/g, "");
+    if(c && c.id){
+      c.name = name; c.phone = phone;
+      c.dueDate = document.getElementById("cfDue").value || "";
+      c.note = document.getElementById("cfNote").value.trim();
+    } else {
+      var nc = { id: uid(), name: name, phone: phone, dueDate: document.getElementById("cfDue").value || "", note: document.getElementById("cfNote").value.trim(), createdAt: Date.now() };
+      state.customers.push(nc); currentCustomerId = nc.id;
+    }
+    saveState(); closeModal(); showScreen();
+  });
+}
+function openTxForm(type){
+  var c = customerById(currentCustomerId); if(!c) return;
+  openModal('<h2>' + (type === "debt" ? "إضافة دين جديد" : "تسجيل دفعة") + ' — ' + esc(c.name) + '</h2>' +
+  '<form id="txForm">' +
+  '<label class="f"><span>المبلغ (' + esc(state.settings.currency) + ')</span><input type="text" id="txAmt" inputmode="decimal" placeholder="مثال: ٢٥٠٫٥٠" /><span class="hint">أرقام عربية أو إنجليزية، رقمين عشريين كحد أقصى، وبحد أقصى ' + toAr("1,000,000") + ' ' + esc(state.settings.currency) + ' للحركة الواحدة.</span></label>' +
+  '<label class="f"><span>التاريخ</span><input type="date" id="txDate" value="' + todayISO() + '" /></label>' +
+  (type === "debt" ? '<label class="f"><span>هيدفع إمتى؟ (اختياري — بيحدّث ميعاد دفع العميل)</span><input type="date" id="txDue" value="' + esc(c.dueDate || "") + '" /></label>' : "") +
+  '<label class="f"><span>ملحوظة</span><input type="text" id="txNote" placeholder="مثال: بضاعة / دفعة من الحساب" /></label>' +
+  '<div class="err hidden" id="txErr"></div>' +
+  '<div class="btnrow"><button class="btn primary" type="submit">حفظ</button><button class="btn" type="button" data-close>إلغاء</button></div></form>');
+  modalRoot.querySelector("[data-close]").addEventListener("click", closeModal);
+  document.getElementById("txForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var amt = parseAmount(document.getElementById("txAmt").value);
+    if(amt === null){ modalErr("txErr", "المبلغ مش صح — اكتبه بأرقام (عربي أو إنجليزي)، رقمين عشريين كحد أقصى، وبحد أقصى " + toAr("1,000,000") + " " + state.settings.currency + "."); return; }
+    var date = document.getElementById("txDate").value || todayISO();
+    state.transactions.push({ id: uid(), customerId: c.id, type: type, amount: amt, date: date, note: document.getElementById("txNote").value.trim(), createdAt: Date.now() });
+    if(type === "debt"){
+      var dueEl = document.getElementById("txDue");
+      if(dueEl && dueEl.value) c.dueDate = dueEl.value;
+    }
+    saveState(); closeModal(); renderView();
+  });
+}
+
+/* ---------- الحذف مع التراجع ١٠ ثوانٍ ---------- */
+function toast(msg, withUndo){
+  var t = document.getElementById("toast");
+  document.getElementById("toastMsg").textContent = msg;
+  document.getElementById("toastUndo").style.display = withUndo ? "" : "none";
+  t.classList.remove("hidden");
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(function(){ t.classList.add("hidden"); pendingUndo = null; }, withUndo ? 10000 : 3500);
+}
+document.getElementById("toastUndo").addEventListener("click", function(){
+  if(pendingUndo){
+    state.customers = pendingUndo.customers; state.transactions = pendingUndo.transactions;
+    saveState(); pendingUndo = null;
+    document.getElementById("toast").classList.add("hidden");
+    toast("رجّعنا البيانات زي ما كانت ✅", false); renderView();
+  }
+});
+function snapshotBeforeDelete(){
+  return { customers: JSON.parse(JSON.stringify(state.customers)), transactions: JSON.parse(JSON.stringify(state.transactions)) };
+}
+function deleteCustomerFlow(){
+  var c = customerById(currentCustomerId); if(!c) return;
+  openModal('<h2>حذف العميل؟</h2><p>هيتمسح «' + esc(c.name) + '» وكل حركاته (' + toAr(state.transactions.filter(function(t){return t.customerId===c.id;}).length) + ' حركة). تقدر تتراجع خلال ١٠ ثوانٍ بعد الحذف.</p>' +
+  '<div class="btnrow"><button class="btn danger" type="button" id="cfYes">أيوه، احذف</button><button class="btn" type="button" data-close>إلغاء</button></div>');
+  modalRoot.querySelector("[data-close]").addEventListener("click", closeModal);
+  document.getElementById("cfYes").addEventListener("click", function(){
+    pushSnapshot("قبل حذف عميل: " + c.name);
+    pendingUndo = snapshotBeforeDelete();
+    state.customers = state.customers.filter(function(x){ return x.id !== c.id; });
+    state.transactions = state.transactions.filter(function(t){ return t.customerId !== c.id; });
+    currentCustomerId = null; saveState(); closeModal(); setView("home");
+    toast("اتحذف العميل وحركاته — عندك ١٠ ثوانٍ للتراجع", true);
+  });
+}
+function deleteTxFlow(txId){
+  var t = null;
+  state.transactions.forEach(function(x){ if(x.id === txId) t = x; });
+  if(!t) return;
+  pushSnapshot("قبل حذف حركة");
+  pendingUndo = snapshotBeforeDelete();
+  state.transactions = state.transactions.filter(function(x){ return x.id !== txId; });
+  saveState(); renderView();
+  toast("اتحذفت الحركة — عندك ١٠ ثوانٍ للتراجع", true);
+}
+function askRestoreSnapshot(id){
+  var sn = null;
+  state.snapshots.forEach(function(x){ if(x.id === id) sn = x; });
+  if(!sn) return;
+  openModal('<h2>استرجاع اللقطة؟</h2><p>هيتم استبدال العملاء والحركات الحالية بلقطة «' + esc(sn.label) + '» بتاريخ ' + fmtDateTime(sn.ts) + '. متأكد؟</p>' +
+  '<div class="btnrow"><button class="btn danger" type="button" id="rsYes">أيوه، استرجع</button><button class="btn" type="button" data-close>إلغاء</button></div>');
+  modalRoot.querySelector("[data-close]").addEventListener("click", closeModal);
+  document.getElementById("rsYes").addEventListener("click", function(){
+    pushSnapshot("قبل استرجاع لقطة");
+    state.customers = JSON.parse(JSON.stringify(sn.customers));
+    state.transactions = JSON.parse(JSON.stringify(sn.transactions));
+    currentCustomerId = null; saveState(); closeModal(); renderSettings();
+    toast("اتم الاسترجاع ✅", false);
+  });
+}
+function startRealFlow(){
+  var nC = state.customers.length, nT = state.transactions.length;
+  openModal('<h2>ابدأ استخدام حقيقي؟</h2><p>هيتمسح <strong>' + toAr(nC) + ' عميل</strong> و<strong>' + toAr(nT) + ' حركة</strong> (بما فيهم البيانات التجريبية)، وبيتاخد لقطة أمان قبل المسح تقدر ترجعها من الإعدادات. إعدادات المحل والقفل هيفضلوا زي ما هم. متأكد؟</p>' +
+  '<div class="btnrow"><button class="btn danger" type="button" id="srYes">أيوه، امسح وابدأ بجد</button><button class="btn" type="button" data-close>إلغاء</button></div>');
+  modalRoot.querySelector("[data-close]").addEventListener("click", closeModal);
+  document.getElementById("srYes").addEventListener("click", function(){
+    pushSnapshot("لقطة أمان قبل بدء الاستخدام الحقيقي");
+    state.customers = []; state.transactions = [];
+    currentCustomerId = null; saveState(); closeModal(); setView("home");
+    toast("تمام — الدفتر فاضي وجاهز لبيانات محلك الحقيقية ✅", false);
+  });
+}
+</script>
+<script>
+"use strict";
+/* ---------- تنزيل ملفات ---------- */
+function downloadFile(name, content, mime){
+  var blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+function exportJSON(){
+  var payload = { app: "daftr-dyoun", version: 2, exportedAt: new Date().toISOString(), data: state };
+  downloadFile("نسخة-احتياطية-دفتر-الديون.json", JSON.stringify(payload, null, 2), "application/json");
+  state.lastBackupAt = Date.now(); saveState();
+  toast("نزّلت النسخة الاحتياطية ✅ تاريخها اتسجل في الإعدادات", false);
+  if(currentView === "home" && !currentCustomerId) renderHome();
+  if(currentView === "settings") renderSettings();
+}
+function importJSONFile(file){
+  var reader = new FileReader();
+  reader.onload = function(){
+    try {
+      var parsed = JSON.parse(reader.result);
+      var data = parsed && parsed.data ? parsed.data : parsed;
+      if(!data || !data.settings || !Array.isArray(data.customers) || !Array.isArray(data.transactions)) throw new Error("bad");
+      openModal('<h2>استيراد النسخة الاحتياطية؟</h2><p>هيتم استبدال كل البيانات الحالية ببيانات الملف (' + toAr(data.customers.length) + ' عميل، ' + toAr(data.transactions.length) + ' حركة). وبيتاخد لقطة أمان من بياناتك الحالية قبلها. متأكد؟</p>' +
+      '<div class="btnrow"><button class="btn danger" type="button" id="ijYes">أيوه، استورد</button><button class="btn" type="button" data-close>إلغاء</button></div>');
+      modalRoot.querySelector("[data-close]").addEventListener("click", closeModal);
+      document.getElementById("ijYes").addEventListener("click", function(){
+        pushSnapshot("قبل استيراد نسخة JSON");
+        var snaps = state.snapshots;
+        state = data;
+        if(!state.snapshots) state.snapshots = snaps; else state.snapshots = snaps.concat(state.snapshots).slice(0,3);
+        if(typeof state.lastBackupAt === "undefined") state.lastBackupAt = null;
+        currentCustomerId = null; saveState(); closeModal(); showScreen();
+        toast("اتم استيراد النسخة الاحتياطية ✅", false);
+      });
+    } catch(e){ openModal('<h2>الملف مش صالح</h2><p>الملف ده مش نسخة احتياطية صالحة من دفتر الديون. اتأكد إنك اخترت ملف JSON اللي نزّلته من التطبيق.</p><div class="btnrow"><button class="btn" type="button" data-close>تمام</button></div>');
+      modalRoot.querySelector("[data-close]").addEventListener("click", closeModal); }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- CSV ---------- */
+function csvCell(v){
+  var s = String(v == null ? "" : v);
+  if(/[;",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function arAmount(piastres){
+  var v = (piastres / 100).toFixed(2);
+  return toAr(v);
+}
+function exportCSV(){
+  var rows = [["اسم العميل","رقم الموبايل","نوع الحركة","المبلغ","التاريخ","ميعاد الدفع","ملحوظة"]];
+  state.transactions.slice().sort(function(a,b){ return (a.date + a.createdAt).localeCompare(b.date + b.createdAt); }).forEach(function(t){
+    var c = customerById(t.customerId); if(!c) return;
+    rows.push([c.name, c.phone || "", t.type === "debt" ? "دين" : "دفعة", arAmount(t.amount), fmtDate(t.date).replace(/[٠-٩]/g, function(ch){ return ch; }), c.dueDate ? fmtDate(c.dueDate) : "", t.note || ""]);
+  });
+  /* التواريخ بصيغة dd/mm/yyyy بأرقام عربية مشرقية */
+  var txt = rows.map(function(r){ return r.map(csvCell).join(";"); }).join("\r\n");
+  downloadFile("دفتر-الديون.csv", "﻿" + txt, "text/csv;charset=utf-8");
+  toast("نزّل ملف CSV ✅", false);
+}
+function csvTemplate(){
+  var rows = [
+    ["اسم العميل","رقم الموبايل","نوع الحركة","المبلغ","التاريخ","ميعاد الدفع","ملحوظة"],
+    ["أحمد محمد","01012345678","دين","٥٠٠","01/03/2026","15/03/2026","بضاعة"],
+    ["أحمد محمد","01012345678","دفعة","٢٠٠","05/03/2026","","دفعة أولى"],
+    ["سارة علي","01123456789","دين","١٢٥٠٫٧٥","2026-03-02","2026-03-20",""]
+  ];
+  var txt = rows.map(function(r){ return r.map(csvCell).join(";"); }).join("\r\n");
+  downloadFile("نموذج-استيراد-دفتر-الديون.csv", "﻿" + txt, "text/csv;charset=utf-8");
+}
+function parseCSV(text){
+  text = text.replace(/^﻿/, "");
+  var firstLine = text.split(/\r?\n/)[0] || "";
+  var delim = firstLine.indexOf(";") > -1 ? ";" : ",";
+  var rows = [], row = [], cell = "", inQ = false;
+  for(var i = 0; i < text.length; i++){
+    var ch = text[i];
+    if(inQ){
+      if(ch === '"'){ if(text[i+1] === '"'){ cell += '"'; i++; } else inQ = false; }
+      else cell += ch;
+    } else if(ch === '"'){ inQ = true; }
+    else if(ch === delim){ row.push(cell); cell = ""; }
+    else if(ch === "\n"){ row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if(ch !== "\r"){ cell += ch; }
+  }
+  row.push(cell); rows.push(row);
+  return rows.filter(function(r){ return r.join("").trim() !== ""; });
+}
+function parseDateCell(raw){
+  var s = normDigits(String(raw || "")).trim();
+  var m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if(m) return m[1] + "-" + m[2].padStart(2,"0") + "-" + m[3].padStart(2,"0");
+  m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if(m) return m[3] + "-" + m[2].padStart(2,"0") + "-" + m[1].padStart(2,"0");
+  return null;
+}
+var csvPending = null;
+function importCSVFile(file){
+  var reader = new FileReader();
+  reader.onload = function(){
+    var rows = parseCSV(String(reader.result || ""));
+    if(rows.length < 2){ openModal('<h2>الملف فاضي</h2><p>الملف مفيهوش سطور بيانات. نزّل «نموذج للاستيراد» من الإعدادات وعبّيه الأول.</p><div class="btnrow"><button class="btn" type="button" data-close>تمام</button></div>'); modalRoot.querySelector("[data-close]").addEventListener("click", closeModal); return; }
+    var valid = [], skipped = [], dupNames = {};
+    for(var r = 1; r < rows.length; r++){
+      var row = rows[r], lineNo = r + 1;
+      var name = (row[0] || "").trim();
+      var phone = normDigits(row[1] || "").replace(/[^\d+]/g, "");
+      var typeRaw = (row[2] || "").trim();
+      var type = null;
+      if(/دين|مديون|debt/i.test(typeRaw)) type = "debt";
+      else if(/دفع|سداد|تحصيل|payment/i.test(typeRaw)) type = "payment";
+      var amt = parseAmount(row[3] || "");
+      var date = parseDateCell(row[4] || "");
+      var due = row[5] ? parseDateCell(row[5]) : "";
+      if(!name){ skipped.push({ line: lineNo, reason: "اسم العميل فاضي" }); continue; }
+      if(!type){ skipped.push({ line: lineNo, reason: "نوع الحركة مش مفهوم (لازم «دين» أو «دفعة»)" }); continue; }
+      if(amt === null){ skipped.push({ line: lineNo, reason: "المبلغ مش صح أو أكبر من الحد الأقصى" }); continue; }
+      if(!date){ skipped.push({ line: lineNo, reason: "التاريخ مش مفهوم (استخدم dd/mm/yyyy أو yyyy-mm-dd)" }); continue; }
+      if(row[5] && !due){ skipped.push({ line: lineNo, reason: "ميعاد الدفع مش مفهوم" }); continue; }
+      valid.push({ name: name, phone: phone, type: type, amount: amt, date: date, due: due || "", note: (row[6] || "").trim() });
+      var exists = state.customers.some(function(c){ return c.name.trim() === name; });
+      if(exists) dupNames[name] = true;
+    }
+    csvPending = { valid: valid, skipped: skipped };
+    var dupHTML = "";
+    Object.keys(dupNames).forEach(function(nm){
+      dupHTML += '<label class="f"><span>الاسم «' + esc(nm) + '» موجود عندك أصلًا — نعمل إيه؟</span>' +
+        '<select data-dup="' + esc(nm) + '"><option value="merge">دمج الحركات مع العميل الحالي</option><option value="new">إضافة كعميل جديد بنفس الاسم</option></select></label>';
+    });
+    var skipHTML = skipped.length
+      ? '<h3>سطور اتتجاهلت (' + toAr(skipped.length) + ')</h3><div class="skiplist">' + skipped.map(function(s){ return '<div>سطر ' + toAr(s.line) + ': ' + esc(s.reason) + '</div>'; }).join("") + '</div>'
+      : '<p class="muted">مفيش سطور اتتجاهلت ✅</p>';
+    openModal('<h2>معاينة الاستيراد</h2>' +
+      '<p>سطور صالحة للاستيراد: <strong>' + toAr(valid.length) + '</strong></p>' + dupHTML + skipHTML +
+      '<div class="btnrow"><button class="btn primary" type="button" id="csvGo"' + (valid.length ? "" : " disabled") + '>تأكيد الاستيراد</button><button class="btn" type="button" data-close>إلغاء</button></div>');
+    modalRoot.querySelector("[data-close]").addEventListener("click", closeModal);
+    var go = document.getElementById("csvGo");
+    if(go) go.addEventListener("click", function(){
+      var choices = {};
+      modalRoot.querySelectorAll("[data-dup]").forEach(function(sel){ choices[sel.getAttribute("data-dup")] = sel.value; });
+      applyCSVImport(choices);
+    });
+  };
+  reader.readAsText(file, "UTF-8");
+}
+function applyCSVImport(choices){
+  if(!csvPending) return;
+  pushSnapshot("قبل استيراد CSV");
+  var byKey = {}, newCustomers = 0, txCount = 0;
+  state.customers.forEach(function(c){ byKey["old:" + c.name.trim()] = c; });
+  csvPending.valid.forEach(function(v){
+    var key;
+    if(choices[v.name] === "new"){
+      key = "new:" + v.name;
+      if(!byKey[key]){ var nc1 = { id: uid(), name: v.name, phone: v.phone, dueDate: v.due, note: "", createdAt: Date.now() }; state.customers.push(nc1); byKey[key] = nc1; newCustomers++; }
+    } else {
+      key = "old:" + v.name;
+      if(!byKey[key]){ var nc2 = { id: uid(), name: v.name, phone: v.phone, dueDate: v.due, note: "", createdAt: Date.now() }; state.customers.push(nc2); byKey[key] = nc2; newCustomers++; }
+    }
+    var cust = byKey[key];
+    if(v.phone && !cust.phone) cust.phone = v.phone;
+    if(v.due) cust.dueDate = v.due;
+    state.transactions.push({ id: uid(), customerId: cust.id, type: v.type, amount: v.amount, date: v.date, note: v.note, createdAt: Date.now() });
+    txCount++;
+  });
+  var skippedCount = csvPending.skipped.length;
+  csvPending = null;
+  saveState(); closeModal(); showScreen();
+  openModal('<h2>اتم الاستيراد ✅</h2><p>اتضافت <strong>' + toAr(txCount) + ' حركة</strong> و<strong>' + toAr(newCustomers) + ' عميل جديد</strong>، واتتجاهل <strong>' + toAr(skippedCount) + ' سطر</strong>.</p><div class="btnrow"><button class="btn primary" type="button" data-close>تمام</button></div>');
+  modalRoot.querySelector("[data-close]").addEventListener("click", closeModal);
+}
+
+/* ---------- تفويض النقرات ---------- */
+document.addEventListener("click", function(e){
+  var open = e.target.closest("[data-open]");
+  if(open){ currentCustomerId = open.getAttribute("data-open"); renderView(); window.scrollTo(0,0); return; }
+  var wa = e.target.closest("[data-wa]");
+  if(wa){ openWhatsApp(wa.getAttribute("data-wa")); return; }
+  var del = e.target.closest("[data-deltx]");
+  if(del){ deleteTxFlow(del.getAttribute("data-deltx")); return; }
+  var act = e.target.closest("[data-act]");
+  if(!act) return;
+  var a = act.getAttribute("data-act");
+  if(a === "backupNow") exportJSON();
+  else if(a === "importJson") document.getElementById("jsonFile").click();
+  else if(a === "exportCsv") exportCSV();
+  else if(a === "importCsv") document.getElementById("csvFile").click();
+  else if(a === "csvTemplate") csvTemplate();
+  else if(a === "addCustomer") openCustomerForm(null);
+  else if(a === "editCustomer") openCustomerForm(customerById(currentCustomerId));
+  else if(a === "addDebt") openTxForm("debt");
+  else if(a === "addPayment") openTxForm("payment");
+  else if(a === "deleteCustomer") deleteCustomerFlow();
+  else if(a === "back"){ currentCustomerId = null; renderView(); }
+  else if(a === "startReal") startRealFlow();
+  else if(a === "saveTemplate"){
+    state.settings.reminderTemplate = document.getElementById("tplText").value;
+    saveState(); document.getElementById("tplSaved").classList.remove("hidden");
+  }
+});
+document.getElementById("jsonFile").addEventListener("change", function(){ if(this.files[0]) importJSONFile(this.files[0]); this.value = ""; });
+document.getElementById("csvFile").addEventListener("change", function(){ if(this.files[0]) importCSVFile(this.files[0]); this.value = ""; });
+
+/* ---------- القفل والإعداد ---------- */
+document.getElementById("lockForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var pin = normDigits(document.getElementById("lockPin").value).trim();
+  var err = document.getElementById("lockErr");
+  if(hashPin(pin) === state.pinHash){
+    unlocked = true; err.classList.add("hidden");
+    document.getElementById("lockPin").value = "";
+    showScreen();
+  } else {
+    err.textContent = "الرقم السري مش صح — راجعه وحاول تاني.";
+    err.classList.remove("hidden");
+  }
+});
+document.getElementById("forgotBtn").addEventListener("click", function(){
+  document.getElementById("forgotMsg").classList.remove("hidden");
+});
+document.getElementById("lockNowBtn").addEventListener("click", function(){
+  unlocked = false; showScreen();
+});
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden && state.pinHash && unlocked){ unlocked = false; }
+  else if(!document.hidden && state.pinHash && !unlocked){ showScreen(); }
+});
+document.getElementById("setupForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  state.settings.shopName = document.getElementById("setupShop").value.trim();
+  state.settings.currency = document.getElementById("setupCurrency").value;
+  state.settings.ownerName = document.getElementById("setupOwner").value.trim();
+  state.settings.setupDone = true;
+  saveState(); showScreen();
+});
+
+/* ---------- بدء التشغيل ---------- */
+loadState();
+showScreen();
+</script>
+
+
+</div></div>
+    
+  
+
+</body></html>

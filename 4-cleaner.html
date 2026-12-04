@@ -1,0 +1,485 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Duplicate Media Cleaner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --surface2:#eef2ee; --line:#dde3dd;
+  --text:#17211a; --muted:#5f6d62; --accent:#0f7a4d; --accent2:#e6f4ec;
+  --amber:#92400e; --amber-bg:#fef3c7; --red:#b42318; --red-bg:#fef2f2;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 8px 30px rgba(20,40,25,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1511; --surface:#171f19; --surface2:#1e2a21; --line:#2a3a2e; --text:#e8efe9; --muted:#9aaca0; --accent:#3ecf8a; --accent2:#143324; --amber-bg:#2b2110; --red-bg:#2d1614; --shadow:0 8px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--accent)}
+button,input,select{font:inherit}
+button,[role="button"]{min-height:44px}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 16px 48px}
+.hero{padding:28px 0 8px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent2);color:var(--accent);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.eyebrow i{width:8px;height:8px;background:var(--accent);border-radius:50%;display:inline-block}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.02;letter-spacing:-.03em;margin:16px 0 10px;max-width:720px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);max-width:680px;margin:0}
+.privacy{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:22px 0;box-shadow:var(--shadow)}
+.privacy strong{display:block}
+.privacy p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.shield{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:22px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 6px;font-size:18px}
+.card p{color:var(--muted);font-size:14px;margin:0 0 14px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.danger{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;background:var(--surface2);transition:.2s}
+.drop.drag{border-color:var(--accent);background:var(--accent2)}
+.drop strong{display:block;font-size:16px}
+.drop span{color:var(--muted);font-size:13px}
+.note{font-size:13px;color:var(--muted);background:var(--surface2);border-radius:10px;padding:10px 12px;margin-top:12px}
+.progress{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;display:none;margin-top:14px}
+.progress i{display:block;height:100%;background:var(--accent);width:0%}
+.status{font-size:13px;color:var(--muted);margin-top:8px;min-height:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{font-size:26px;display:block;line-height:1}
+.stat span{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}
+.tab{border:1px solid var(--line);background:var(--surface);padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+.tab.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+.panel{display:none}.panel.active{display:block}
+.group{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;background:var(--surface)}
+.group-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:12px}
+.group-head h3{margin:0;font-size:15px}
+.badge{font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--amber-bg);color:var(--amber)}
+.badge.green{background:var(--accent2);color:var(--accent)}
+.file-row{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.file-row img,.file-row video{width:56px;height:56px;object-fit:cover;border-radius:10px;background:#000;flex:0 0 56px}
+.file-meta{flex:1;min-width:0}
+.file-meta b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.file-meta span{font-size:12px;color:var(--muted);display:block;word-break:break-all}
+.file-row label{display:flex;align-items:center;gap:8px;padding:10px;cursor:pointer;font-weight:700;font-size:13px}
+.file-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+.empty{text-align:center;padding:36px 16px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);background:var(--surface)}
+.empty strong{color:var(--text);display:block;font-size:17px;margin-bottom:6px}
+.stickybar{position:sticky;bottom:12px;background:var(--text);color:var(--bg);border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 12px 30px rgba(0,0,0,.2);margin-top:16px}
+.stickybar .btn{border:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:12px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.price{grid-template-columns:1fr}}
+.plan{border:1px solid var(--line);border-radius:16px;padding:18px}
+.plan.featured{border:2px solid var(--accent);background:var(--accent2)}
+.plan b.price-num{font-size:32px}
+ul.check{list-style:none;padding:0;margin:12px 0}
+ul.check li{padding:6px 0 6px 26px;position:relative;font-size:14px}
+ul.check li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+dialog{border:1px solid var(--line);border-radius:18px;padding:0;max-width:640px;width:calc(100% - 32px);background:var(--surface);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dialog-body{padding:22px;max-height:70vh;overflow:auto}
+.dialog-body h3{margin-top:0}
+.delete-list{font-size:13px;background:var(--surface2);border-radius:10px;padding:12px;max-height:220px;overflow:auto}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0 0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow"><i></i> 100% on-device • No upload • No account</span>
+    <h1>Find duplicates. <em>Reclaim your space.</em></h1>
+    <p class="lead">Duplicate Media Cleaner fingerprints every photo and video with a real SHA-256 hash — right in your browser. Same size + same hash = a true duplicate. You choose what goes. Nothing is deleted without your confirmation.</p>
+  </header>
+
+  <div class="privacy">
+    <div class="shield">🔒</div>
+    <div><strong>Your files never leave this device</strong><p>All scanning and hashing happens locally in this tab. No file is uploaded, no server sees your media, and closing the tab clears the in-memory file handles. Saved settings live only in this browser's localStorage.</p></div>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1 — Choose what to scan</h2>
+      <p>Pick a whole folder (Chrome / Edge, with subfolders), pick individual files, or drag &amp; drop them here. Photos and videos only.</p>
+      <div class="btn-row">
+        <button class="btn primary" id="pickFolderBtn">📁 Pick a folder</button>
+        <button class="btn" id="pickFilesBtn">🖼️ Pick files</button>
+        <label class="btn ghost" for="folderFallback">Folder (fallback)</label>
+      </div>
+      <input type="file" id="fileInput" accept="image/*,video/*" multiple="" class="hidden">
+      <input type="file" id="folderFallback" webkitdirectory="" class="hidden">
+      <div class="drop" id="dropZone" style="margin-top:14px" tabindex="0">
+        <strong>Drag &amp; drop photos and videos here</strong>
+        <span>Drop files or whole folders — we’ll walk subfolders automatically where the browser allows it.</span>
+      </div>
+      <div class="note">ℹ️ Folder picking needs a secure <b>https</b> page and a supporting browser (Chrome / Edge on desktop &amp; Android). On other browsers, use “Pick files” or drag &amp; drop. Free version: scan up to <b>500 files</b> per run and preview the first 10 duplicate groups — see pricing below.</div>
+      <div class="progress" id="progressWrap"><i id="progressBar"></i></div>
+      <div class="status" id="statusText">No scan yet. Choose a folder or files to begin.</div>
+      <div class="btn-row">
+        <button class="btn primary" id="scanBtn" disabled="">Start SHA-256 scan</button>
+        <button class="btn" id="clearBtn">Clear results</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Storage report</h2>
+      <p>Live summary of your last scan. Download it as a text file or back up your app data as JSON.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="stat" style="box-shadow:none"><b id="rTotal">0</b><span>Files scanned</span></div>
+        <div class="stat" style="box-shadow:none"><b id="rSize">0 B</b><span>Total size scanned</span></div>
+        <div class="stat" style="box-shadow:none"><b id="rGroups">0</b><span>Duplicate groups</span></div>
+        <div class="stat" style="box-shadow:none"><b id="rReclaim">0 B</b><span>Reclaimable space</span></div>
+      </div>
+      <div class="btn-row" style="margin-top:14px">
+        <button class="btn" id="downloadReportBtn">⬇ Download report (.txt)</button>
+        <button class="btn" id="exportBtn">Export backup (JSON)</button>
+        <label class="btn" for="importFile" style="cursor:pointer">Import backup</label>
+        <input type="file" id="importFile" accept="application/json" class="hidden">
+      </div>
+      <p id="lastScanText" style="margin-top:10px">No previous scan saved in this browser yet.</p>
+    </section>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="sFiles">0</b><span>Files in this scan</span></div>
+    <div class="stat"><b id="sDups">0</b><span>Duplicate files</span></div>
+    <div class="stat"><b id="sSelected">0</b><span>Selected to delete</span></div>
+    <div class="stat"><b id="sSaved" style="color:var(--accent)">0 B</b><span>You’ll save</span></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="dupPanel">Duplicates <span id="dupCount"></span></button>
+    <button class="tab" data-tab="largePanel">Large forgotten files</button>
+    <button class="tab" data-tab="aboutPanel">About &amp; pricing</button>
+  </div>
+
+  <section id="dupPanel" class="panel active">
+    <div id="dupList"></div>
+    <div id="dupEmpty" class="empty"><strong>No duplicates found yet</strong>Run a scan above. When two files share the same size and SHA-256 hash, they’ll appear here grouped together — with the oldest copy marked “Keep”.</div>
+    <div class="stickybar" id="deleteBar" style="display:none">
+      <div><strong id="barText">0 files selected</strong><div style="font-size:13px;opacity:.85" id="barSub">Review the list before you confirm.</div></div>
+      <button class="btn danger" id="reviewDeleteBtn">Review &amp; delete selected →</button>
+    </div>
+  </section>
+
+  <section id="largePanel" class="panel">
+    <p style="color:var(--muted);font-size:14px">Your biggest and oldest files — the ones quietly eating space. Sorted by size, then age. Select any file here to include it in the same confirmed delete.</p>
+    <div id="largeList"></div>
+    <div id="largeEmpty" class="empty"><strong>No large files yet</strong>After a scan, files over 10 MB will be listed here, biggest first.</div>
+  </section>
+
+  <section id="aboutPanel" class="panel">
+    <div class="card">
+      <h2>How it works</h2>
+      <p>1) You grant access to a folder or files. 2) The app reads each file locally and computes its SHA-256 fingerprint with the browser’s built-in crypto. 3) Files with identical size <em>and</em> hash are grouped as duplicates. 4) The oldest copy in each group is suggested as the keeper. 5) You tick copies to delete, review a full confirmation list, and only then does anything get removed.</p>
+      <h2 style="margin-top:22px">Deleting — honest limits</h2>
+      <p>On Chrome / Edge, when you picked files via the folder picker, the app can delete directly on disk using the file handles you granted (<span class="mono">handle.remove()</span> / <span class="mono">removeEntry()</span>). If your browser or picking method doesn’t allow direct deletion, the app will <b>not</b> pretend it deleted anything — it gives you a clear manual delete list instead, so you can remove those exact files yourself in your file manager.</p>
+      <h2 style="margin-top:22px">Pricing</h2>
+      <div class="price">
+        <div class="plan"><span class="badge green">FREE</span><div style="margin-top:10px"><b class="price-num">$0</b> <span style="color:var(--muted)">to try</span></div><ul class="check"><li>Scan up to 500 files per run</li><li>Preview first 10 duplicate groups</li><li>Large-files list (top 20)</li><li>Downloadable storage report</li></ul></div>
+        <div class="plan featured"><span class="badge green">FULL VERSION</span><div style="margin-top:10px"><b class="price-num">$2.99</b> <span style="color:var(--muted)">one-time</span></div><ul class="check"><li>Unlimited files and groups per scan</li><li>Full large-files list</li><li>Direct on-disk delete where supported</li><li>No subscription — pay once, keep it</li></ul><a class="btn primary" id="whatsBtn" href="mailto:dregypt2023@gmail.com?subject=Duplicate%20Media%20Cleaner%20Full%20version" target="_blank" rel="noopener" style="width:100%">Get the Full version by email</a><p style="font-size:12px;margin-top:8px">One-time payment of $2.99. No subscription, no monthly fees, no ads.</p></div>
+      </div>
+      <h2 style="margin-top:22px">Your saved data</h2>
+      <p>Scan summaries, your keeper preference and deletion log are saved in this browser’s <b>localStorage</b> so your report survives a reload. Use Export / Import above to move that backup as a JSON file. File contents and file handles are never stored.</p>
+    </div>
+  </section>
+
+  <footer>Duplicate Media Cleaner — runs entirely in your browser. Folder access requires https and a supporting browser. Always keep a backup of important photos before deleting anything.</footer>
+</div>
+
+<dialog id="confirmDialog">
+  <div class="dialog-body">
+    <h3>Confirm deletion</h3>
+    <p style="color:var(--muted);font-size:14px">You are about to delete <b id="confirmCount"></b> file(s) and free <b id="confirmSize"></b>. This cannot be undone from inside the app. Check every name below:</p>
+    <div class="delete-list" id="confirmList"></div>
+    <div class="note" id="confirmNote"></div>
+    <div class="btn-row" style="margin-top:16px;justify-content:flex-end">
+      <button class="btn" id="cancelDeleteBtn">Cancel — keep everything</button>
+      <button class="btn danger" id="doDeleteBtn">Yes, delete these files</button>
+    </div>
+    <div id="deleteResult" style="margin-top:12px;font-size:14px"></div>
+  </div>
+</dialog>
+
+<script>
+/* ============================================================
+   CONFIG — edit this one line before publishing for sales.
+   Placeholder only — no real personal number is shipped.
+   ============================================================ */
+const CONFIG = {
+  CONTACT_EMAIL: "dregypt2023@gmail.com"
+};
+const FREE_FILE_LIMIT = 500;
+const FREE_GROUP_LIMIT = 10;
+const FREE_LARGE_LIMIT = 20;
+const LS_KEY = "dmc-static-v1";
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+let pendingItems = []; // {file, handle, parentHandle, path}
+let scanned = []; // {id, name, path, size, lastModified, hash, file, handle, parentHandle, type, url}
+let groups = [];
+let selected = new Set();
+let state = loadState();
+
+function loadState(){
+  try{ const raw = localStorage.getItem(LS_KEY); if(raw) return JSON.parse(raw); }catch(e){}
+  return { lastScan:null, history:[], deletions:[], keeper:"oldest" };
+}
+function saveState(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function fmtBytes(n){ if(!n) return "0 B"; const u=["B","KB","MB","GB","TB"]; let i=0; while(n>=1024&&i<u.length-1){n/=1024;i++;} return n.toFixed(i?1:0)+" "+u[i]; }
+function fmtDate(ts){ return ts ? new Date(ts).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}) : "Unknown date"; }
+function waLink(){  const text = encodeURIComponent("Hi! I want the Full version of Duplicate Media Cleaner ($2.99 one-time)."); return "mailto:"+CONFIG.CONTACT_EMAIL+"?subject="+encodeURIComponent("Duplicate Media Cleaner Full version")+"&body="+text; }
+$("#whatsBtn").href = waLink();
+
+function renderSaved(){
+  if(state.lastScan){
+    const s=state.lastScan;
+    $("#rTotal").textContent=s.totalFiles; $("#rSize").textContent=fmtBytes(s.totalSize);
+    $("#rGroups").textContent=s.groups; $("#rReclaim").textContent=fmtBytes(s.reclaimable);
+    $("#lastScanText").textContent="Last scan: "+new Date(s.at).toLocaleString()+" — "+s.totalFiles+" files, "+s.groups+" duplicate groups, "+fmtBytes(s.reclaimable)+" reclaimable.";
+  }
+}
+renderSaved();
+
+// Tabs
+$$(".tab").forEach(t=>t.addEventListener("click",()=>{
+  $$(".tab").forEach(x=>x.classList.remove("active")); t.classList.add("active");
+  $$(".panel").forEach(p=>p.classList.remove("active")); document.getElementById(t.dataset.tab).classList.add("active");
+}));
+
+// Pickers
+$("#pickFilesBtn").addEventListener("click",()=>$("#fileInput").click());
+$("#fileInput").addEventListener("change",e=>{ addPlainFiles(Array.from(e.target.files)); e.target.value=""; });
+$("#folderFallback").addEventListener("change",e=>{ addPlainFiles(Array.from(e.target.files)); e.target.value=""; });
+$("#pickFolderBtn").addEventListener("click", async ()=>{
+  if(!window.showDirectoryPicker){
+    $("#statusText").textContent="Folder picking isn’t supported in this browser. Use “Pick files”, the Folder (fallback) button, or drag & drop instead.";
+    $("#folderFallback").click(); return;
+  }
+  try{
+    const dir = await window.showDirectoryPicker({mode:"readwrite"});
+    $("#statusText").textContent="Walking folder “"+dir.name+"” recursively…";
+    pendingItems = [];
+    await walkDir(dir, dir, dir.name);
+    afterPick();
+  }catch(e){ if(e.name!=="AbortError") $("#statusText").textContent="Folder pick failed: "+e.message; }
+});
+async function walkDir(dirHandle, rootHandle, prefix){
+  for await (const entry of dirHandle.values()){
+    if(entry.kind==="file"){
+      try{ const f=await entry.getFile(); if(isMedia(f)) pendingItems.push({file:f, handle:entry, parentHandle:dirHandle, path:prefix+"/"+entry.name}); }catch(e){}
+    } else if(entry.kind==="directory"){
+      await walkDir(entry, rootHandle, prefix+"/"+entry.name);
+    }
+  }
+}
+function isMedia(f){ return f.type.startsWith("image/")||f.type.startsWith("video/")||/\.(jpe?g|png|gif|webp|heic|mp4|mov|mkv|webm|avi)$/i.test(f.name); }
+function addPlainFiles(files){
+  files.filter(isMedia).forEach(f=>pendingItems.push({file:f, handle:null, parentHandle:null, path:f.webkitRelativePath||f.name}));
+  afterPick();
+}
+function afterPick(){
+  const totalSize = pendingItems.reduce((a,i)=>a+i.file.size,0);
+  $("#statusText").textContent = pendingItems.length+" media file(s) ready — "+fmtBytes(totalSize)+". Press “Start SHA-256 scan”.";
+  $("#scanBtn").disabled = pendingItems.length===0;
+}
+
+// Drag & drop
+const dz=$("#dropZone");
+["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("drag");}));
+["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("drag");}));
+dz.addEventListener("drop", async e=>{
+  pendingItems=[];
+  const items=Array.from(e.dataTransfer.items||[]);
+  let usedHandles=false;
+  for(const it of items){
+    if(it.kind!=="file") continue;
+    if(it.getAsFileSystemHandle){ try{ const h=await it.getAsFileSystemHandle(); if(h){ usedHandles=true; if(h.kind==="file"){ const f=await h.getFile(); if(isMedia(f)) pendingItems.push({file:f,handle:h,parentHandle:null,path:f.name}); } else if(h.kind==="directory"){ await walkDir(h,h,h.name); } continue; } }catch(err){} }
+    const f=it.getAsFile(); if(f&&isMedia(f)) pendingItems.push({file:f,handle:null,parentHandle:null,path:f.name});
+  }
+  if(!pendingItems.length && e.dataTransfer.files.length) addPlainFiles(Array.from(e.dataTransfer.files)); else afterPick();
+});
+
+// Scan + SHA-256
+$("#scanBtn").addEventListener("click", async ()=>{
+  let items = pendingItems.slice();
+  let truncated=false;
+  if(items.length>FREE_FILE_LIMIT){ items=items.slice(0,FREE_FILE_LIMIT); truncated=true; }
+  scanned=[]; selected.clear(); groups=[];
+  $("#progressWrap").style.display="block";
+  const total=items.length; let done=0;
+  for(const it of items){
+    try{
+      const buf=await it.file.arrayBuffer();
+      const digest=await crypto.subtle.digest("SHA-256", buf);
+      const hash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+      scanned.push({id:scanned.length+1, name:it.file.name, path:it.path, size:it.file.size, lastModified:it.file.lastModified, hash, file:it.file, handle:it.handle, parentHandle:it.parentHandle, type:it.file.type, url:URL.createObjectURL(it.file)});
+    }catch(e){}
+    done++; $("#progressBar").style.width=Math.round(done/total*100)+"%";
+    $("#statusText").textContent="Hashing "+done+" / "+total+" files…";
+  }
+  buildGroups(); renderAll();
+  const reclaim = groups.reduce((a,g)=>a+g.files.slice(1).reduce((x,f)=>x+f.size,0),0);
+  const totalSize = scanned.reduce((a,f)=>a+f.size,0);
+  state.lastScan={at:Date.now(), totalFiles:scanned.length, totalSize, groups:groups.length, reclaimable:reclaim};
+  state.history.push(state.lastScan); if(state.history.length>20) state.history=state.history.slice(-20);
+  saveState(); renderSaved();
+  $("#statusText").textContent="Scan complete: "+scanned.length+" files hashed with SHA-256."+(truncated?" Free limit applied — only the first "+FREE_FILE_LIMIT+" files were scanned.":"");
+  $("#progressWrap").style.display="none";
+});
+
+function buildGroups(){
+  const map=new Map();
+  scanned.forEach(f=>{ const k=f.size+"|"+f.hash; if(!map.has(k)) map.set(k,[]); map.get(k).push(f); });
+  groups=Array.from(map.values()).filter(g=>g.length>1).map(files=>{
+    const sorted=files.slice().sort((a,b)=>a.lastModified-b.lastModified);
+    return {hash:sorted[0].hash, size:sorted[0].size, files:sorted, keeperId:sorted[0].id};
+  }).sort((a,b)=>b.size*(b.files.length-1)-a.size*(a.files.length-1));
+  // Pre-select all non-keepers (user can un-tick)
+  selected.clear();
+  groups.forEach(g=>g.files.forEach(f=>{ if(f.id!==g.keeperId) selected.add(f.id); }));
+}
+
+function fileRow(f, keeper){
+  const isVid=(f.type||"").startsWith("video/");
+  const thumb=isVid?'<video src="'+f.url+'" muted preload="metadata"></video>':'<img src="'+f.url+'" alt="">';
+  const checked=selected.has(f.id)?"checked":"";
+  return '<div class="file-row">'+thumb+'<div class="file-meta"><b>'+escapeHtml(f.name)+(keeper?' <span class="badge green">KEEP — oldest</span>':"")+'</b><span>'+escapeHtml(f.path)+'</span><span>'+fmtBytes(f.size)+' • '+fmtDate(f.lastModified)+' • SHA-256 '+f.hash.slice(0,12)+'…</span></div><label><input type="checkbox" data-select="'+f.id+'" '+checked+'> Delete</label></div>';
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function renderAll(){
+  // Stats
+  const dupFiles=groups.reduce((a,g)=>a+g.files.length-1,0);
+  $("#sFiles").textContent=scanned.length; $("#sDups").textContent=dupFiles;
+  $("#rTotal").textContent=scanned.length; $("#rSize").textContent=fmtBytes(scanned.reduce((a,f)=>a+f.size,0));
+  $("#rGroups").textContent=groups.length; $("#rReclaim").textContent=fmtBytes(groups.reduce((a,g)=>a+g.files.slice(1).reduce((x,f)=>x+f.size,0),0));
+  $("#dupCount").textContent=groups.length?"("+groups.length+")":"";
+  // Duplicates
+  const showGroups=groups.slice(0,FREE_GROUP_LIMIT);
+  $("#dupEmpty").style.display=groups.length?"none":"block";
+  $("#dupList").innerHTML=showGroups.map((g,idx)=>{
+    return '<div class="group"><div class="group-head"><div><h3>Group '+(idx+1)+' — '+g.files.length+' identical copies</h3><div style="font-size:13px;color:var(--muted)">Each copy '+fmtBytes(g.size)+' • Reclaimable in this group: '+fmtBytes(g.size*(g.files.length-1))+'</div><div class="mono">SHA-256: '+g.hash+'</div></div><span class="badge">Save '+fmtBytes(g.size*(g.files.length-1))+'</span></div>'+g.files.map(f=>fileRow(f,f.id===g.keeperId)).join("")+'</div>';
+  }).join("") + (groups.length>FREE_GROUP_LIMIT?'<div class="note">Free version preview: showing '+FREE_GROUP_LIMIT+' of '+groups.length+' groups. The Full version ($2.99 one-time) shows all groups.</div>':"");
+  // Large files: >10MB sorted by size desc then age asc
+  const large=scanned.filter(f=>f.size>10*1024*1024).sort((a,b)=> b.size-a.size || a.lastModified-b.lastModified);
+  $("#largeEmpty").style.display=large.length?"none":"block";
+  const showLarge=large.slice(0, Math.max(FREE_LARGE_LIMIT, 0));
+  $("#largeList").innerHTML= showLarge.length ? '<div class="group">'+showLarge.map(f=>fileRow(f,false)).join("")+'</div>'+(large.length>FREE_LARGE_LIMIT?'<div class="note">Free version: showing top '+FREE_LARGE_LIMIT+' of '+large.length+' large files.</div>':"") : "";
+  bindChecks(); updateBar();
+}
+function bindChecks(){
+  $$("[data-select]").forEach(cb=>cb.addEventListener("change",()=>{
+    const id=Number(cb.dataset.select);
+    if(cb.checked) selected.add(id); else selected.delete(id);
+    // keep all copies of checkbox in sync across tabs
+    $$('[data-select="'+id+'"]').forEach(x=>x.checked=cb.checked);
+    updateBar();
+  }));
+}
+function selectedFiles(){ return scanned.filter(f=>selected.has(f.id)); }
+function updateBar(){
+  const sel=selectedFiles(); const bytes=sel.reduce((a,f)=>a+f.size,0);
+  $("#sSelected").textContent=sel.length; $("#sSaved").textContent=fmtBytes(bytes);
+  $("#deleteBar").style.display=sel.length?"flex":"none";
+  $("#barText").textContent=sel.length+" file(s) selected — save "+fmtBytes(bytes);
+}
+
+// Clear
+$("#clearBtn").addEventListener("click",()=>{ pendingItems=[]; scanned=[]; groups=[]; selected.clear(); renderAll(); $("#dupList").innerHTML=""; $("#largeList").innerHTML=""; $("#dupEmpty").style.display="block"; $("#largeEmpty").style.display="block"; $("#statusText").textContent="Cleared. Choose a folder or files to scan again."; $("#scanBtn").disabled=true; });
+
+// Delete flow
+$("#reviewDeleteBtn").addEventListener("click",()=>{
+  const sel=selectedFiles(); if(!sel.length) return;
+  $("#confirmCount").textContent=sel.length; $("#confirmSize").textContent=fmtBytes(sel.reduce((a,f)=>a+f.size,0));
+  $("#confirmList").innerHTML=sel.map(f=>"<div>• "+escapeHtml(f.path)+" ("+fmtBytes(f.size)+")</div>").join("");
+  const canDirect=sel.some(f=>f.handle||f.parentHandle);
+  $("#confirmNote").innerHTML= canDirect ? "Direct on-disk delete is available for at least some files (folder-picker handles). Any file the browser refuses will be returned to you as a manual delete list — nothing will be silently skipped." : "<b>Manual delete note:</b> These files were picked in a way that doesn’t give the browser delete permission, so the app cannot remove them from disk directly. After you confirm, you’ll get an exact manual delete list to remove them in your file manager. The app will not claim they were deleted.";
+  $("#deleteResult").innerHTML="";
+  $("#confirmDialog").showModal();
+});
+$("#cancelDeleteBtn").addEventListener("click",()=>$("#confirmDialog").close());
+$("#doDeleteBtn").addEventListener("click", async ()=>{
+  const sel=selectedFiles(); const deleted=[]; const manual=[];
+  for(const f of sel){
+    let ok=false;
+    try{
+      if(f.handle && typeof f.handle.remove==="function"){ await f.handle.remove(); ok=true; }
+      else if(f.parentHandle && typeof f.parentHandle.removeEntry==="function"){ await f.parentHandle.removeEntry(f.name); ok=true; }
+    }catch(e){ ok=false; }
+    if(ok) deleted.push(f); else manual.push(f);
+  }
+  state.deletions.push({at:Date.now(), deleted:deleted.map(f=>f.path), manual:manual.map(f=>f.path), freed:deleted.reduce((a,f)=>a+f.size,0)});
+  saveState();
+  let html="";
+  if(deleted.length) html+="<p>✅ Deleted from disk: <b>"+deleted.length+"</b> file(s), freed "+fmtBytes(deleted.reduce((a,f)=>a+f.size,0))+".</p>";
+  if(manual.length){
+    html+="<p><b>Manual delete list ("+manual.length+" file(s)) — delete these yourself:</b></p><div class='delete-list'>"+manual.map(f=>"<div>• "+escapeHtml(f.path)+"</div>").join("")+"</div><p style='color:var(--muted)'>These were not deleted by the app because your browser didn’t grant delete permission for them.</p>";
+    const blob=new Blob([manual.map(f=>f.path).join("\n")],{type:"text/plain"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="manual-delete-list.txt"; a.textContent="⬇ Download this manual list (.txt)"; a.className="btn"; html+="<p></p>"; $("#deleteResult").innerHTML=html; $("#deleteResult").appendChild(a);
+  } else if(deleted.length){ $("#deleteResult").innerHTML=html; }
+  if(!deleted.length && !manual.length) $("#deleteResult").innerHTML=html;
+  // Remove deleted from memory
+  if(deleted.length){ const ids=new Set(deleted.map(f=>f.id)); scanned=scanned.filter(f=>!ids.has(f.id)); deleted.forEach(f=>selected.delete(f.id)); buildGroups(); selected=new Set(Array.from(selected).filter(id=>scanned.some(f=>f.id===id))); renderAll(); }
+});
+
+// Report download
+$("#downloadReportBtn").addEventListener("click",()=>{
+  const s=state.lastScan; const lines=[];
+  lines.push("Duplicate Media Cleaner — Storage Report");
+  lines.push("Generated: "+new Date().toLocaleString()); lines.push("");
+  if(scanned.length){
+    lines.push("Files scanned (this session): "+scanned.length);
+    lines.push("Total size scanned: "+fmtBytes(scanned.reduce((a,f)=>a+f.size,0)));
+    lines.push("Duplicate groups: "+groups.length);
+    lines.push("Duplicate files (extra copies): "+groups.reduce((a,g)=>a+g.files.length-1,0));
+    lines.push("Reclaimable space: "+fmtBytes(groups.reduce((a,g)=>a+g.files.slice(1).reduce((x,f)=>x+f.size,0),0)));
+    lines.push(""); lines.push("Groups:");
+    groups.forEach((g,i)=>{ lines.push("  Group "+(i+1)+": "+g.files.length+" copies x "+fmtBytes(g.size)+" — SHA-256 "+g.hash); g.files.forEach(f=>lines.push("    - "+f.path+" ("+fmtDate(f.lastModified)+")"+(f.id===g.keeperId?" [KEEP — oldest]":""))); });
+  } else if(s){
+    lines.push("Last saved scan: "+new Date(s.at).toLocaleString());
+    lines.push("Files scanned: "+s.totalFiles); lines.push("Total size: "+fmtBytes(s.totalSize)); lines.push("Duplicate groups: "+s.groups); lines.push("Reclaimable: "+fmtBytes(s.reclaimable));
+  } else { lines.push("No scan has been run yet."); }
+  lines.push(""); lines.push("All processing was done locally on this device. No files were uploaded.");
+  const blob=new Blob([lines.join("\n")],{type:"text/plain"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="storage-report.txt"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+
+// Export / Import backup (localStorage state)
+$("#exportBtn").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="duplicate-media-cleaner-backup.json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+});
+$("#importFile").addEventListener("change",e=>{
+  const f=e.target.files[0]; if(!f) return;
+  f.text().then(t=>{ try{ const parsed=JSON.parse(t); if(typeof parsed!=="object"||!parsed) throw new Error("bad"); state=Object.assign({lastScan:null,history:[],deletions:[],keeper:"oldest"},parsed); saveState(); renderSaved(); $("#statusText").textContent="Backup imported successfully."; }catch(err){ $("#statusText").textContent="Import failed: that file isn’t a valid backup JSON."; } });
+  e.target.value="";
+});
+</script>
+
+
+<script>(() => {
+  addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.composedPath().find((node) =>
+      node instanceof HTMLAnchorElement || node instanceof HTMLAreaElement);
+    if (!link || link.hasAttribute("download")) return;
+    let url;
+    try { url = new URL(link.href); } catch { return; }
+    if ((url.protocol !== "https:" && url.protocol !== "http:") || url.origin === location.origin) return;
+    if (["", "_self", "_top", "_parent"].includes(link.target.toLowerCase())) link.target = "_blank";
+  });
+})();</script></body></html>
